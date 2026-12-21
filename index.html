@@ -4,83 +4,123 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Student survey</title>
-<meta name="description" content="A bilingual English and Tamil landing page for a final-year BBA research survey on social media marketing and college students' buying behaviour. Shows the study purpose, what it asks in three sections, a privacy note and a button to the Google Form. Clean light design that also has a dark mode.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<meta name="description" content="Final-year BBA research survey on social media marketing and college students' buying behaviour, by Mr. Dinesh and Ms. Aarthi. English and Tamil.">
+<meta name="theme-color" content="#0a0d18">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap">
 <style>
-/* Layout: single calm column, hero with the call to action, then three collapsible question sections. */
-:root{--bg:#f6f7fb;--card:#fff;--fg:#14172b;--mute:#5b6180;--line:#e2e5f0;--accent:#2f4bff;--accent-fg:#fff;--soft:#eaeeff;--ok:#12805c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#171a30;--fg:#eceefa;--mute:#a1a6c4;--line:#2a2e4a;--accent:#7b8dff;--accent-fg:#0e1020;--soft:#1f2347;--ok:#4cd6a4;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1020;--card:#171a30;--fg:#eceefa;--mute:#a1a6c4;--line:#2a2e4a;--accent:#7b8dff;--accent-fg:#0e1020;--soft:#1f2347;--ok:#4cd6a4;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,"Noto Sans Tamil",system-ui,sans-serif;padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.w{max-width:720px;margin:0 auto}
-h1,h2{font-family:"Space Grotesk","Noto Sans Tamil",sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+/* Premium night-ink page: deep navy ground, champagne-gold accent, serif display. */
+:root{--bg:#0a0d18;--bg2:#10162b;--card:rgba(255,255,255,.045);--fg:#f3efe6;--mute:#a9adc2;--line:rgba(231,200,130,.18);--gold:#e7c882;--gold2:#c79a46;--ink:#1a1405}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,"Noto Sans Tamil",system-ui,sans-serif;overflow-x:hidden;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(1100px 600px at 80% -10%,#1d2750 0%,transparent 60%),radial-gradient(900px 600px at -10% 40%,#2a1a3d 0%,transparent 55%),linear-gradient(180deg,var(--bg),#070912)}
+.orb{position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.35;animation:float 14s ease-in-out infinite}
+.o1{width:320px;height:320px;background:#c79a46;top:8%;right:-80px}
+.o2{width:280px;height:280px;background:#5b49c9;bottom:10%;left:-90px;animation-delay:-6s}
+@keyframes float{50%{transform:translate(-30px,40px) scale(1.12)}}
+.w{max-width:760px;margin:0 auto}
+h1,h2,.serif{font-family:"Cormorant Garamond","Noto Sans Tamil",serif}
 .ta{font-family:"Noto Sans Tamil",Inter,sans-serif;color:var(--mute)}
-header.hero{padding:56px 0 32px}
-.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:99px;font-weight:600}
-h1{font-size:clamp(28px,6vw,44px);margin:16px 0 8px;font-weight:700}
-.lead{color:var(--mute);margin:0 0 20px;max-width:56ch}
-.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 24px;padding:0;list-style:none;font-size:14px;color:var(--mute)}
-.facts li{border:0;padding:0}.facts b{color:var(--fg);font-variant-numeric:tabular-nums}
-.cta{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:600;padding:14px 26px;border-radius:12px;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
-.cta[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
-.cta:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.by{margin-top:14px;font-size:14px;color:var(--mute)}
-section{padding:28px 0;border-top:1px solid var(--line)}
-h2{font-size:22px;margin-bottom:6px}
+header.hero{padding:64px 0 36px;text-align:center}
+.tag{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:6px 16px;border-radius:99px;background:rgba(231,200,130,.06)}
+h1{font-size:clamp(34px,8vw,60px);line-height:1.05;margin:22px 0 12px;font-weight:700;text-wrap:balance}
+h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold),#fff3cf,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);margin:14px auto 26px;max-width:54ch}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px auto 34px;max-width:560px}
+.nm{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 10px;backdrop-filter:blur(8px);position:relative;overflow:hidden}
+.nm small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.nm b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(22px,5.6vw,32px);line-height:1.15;margin:4px 0 2px;background:linear-gradient(100deg,var(--gold) 20%,#fff6dc 50%,var(--gold) 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite}
+.nm span{font-size:12px;color:var(--gold);letter-spacing:.14em}
+@keyframes shimmer{to{background-position:-200% 0}}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:0 0 30px;padding:0;list-style:none;font-size:14px;color:var(--mute)}
+.facts li{border:0;padding:0}.facts b{color:var(--gold);font-variant-numeric:tabular-nums}
+.cta{position:relative;overflow:hidden;display:inline-block;color:var(--ink);font-weight:700;letter-spacing:.02em;padding:17px 38px;border-radius:99px;text-decoration:none;background:linear-gradient(135deg,#f3dc9f,var(--gold) 45%,var(--gold2));box-shadow:0 10px 40px rgba(231,200,130,.35),inset 0 1px 0 rgba(255,255,255,.6);animation:glow 2.6s ease-in-out infinite;transition:transform .2s}
+.cta:hover{transform:translateY(-2px) scale(1.03)}.cta:active{transform:scale(.96)}
+.cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+@keyframes glow{50%{box-shadow:0 10px 60px rgba(231,200,130,.65),inset 0 1px 0 rgba(255,255,255,.6)}}
+.cta[aria-disabled="true"]{opacity:.55;cursor:not-allowed;animation:none}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.7);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.cta:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,5vw,34px);margin:0 0 4px;font-weight:700;color:var(--gold)}
 p{margin:.4em 0}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
-summary{cursor:pointer;padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;gap:12px;list-style:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;transition:border-color .3s,background .3s}
+details[open]{border-color:rgba(231,200,130,.45);background:rgba(231,200,130,.05)}
+summary{cursor:pointer;padding:16px 18px;font-weight:600;display:flex;justify-content:space-between;gap:12px;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary span.n{color:var(--mute);font-weight:400;font-size:14px;white-space:nowrap}
-ol{margin:0;padding:0 16px 14px 40px}
-li{padding:8px 0;border-top:1px solid var(--line)}
+summary .n{color:var(--gold);font-weight:500;font-size:13px;white-space:nowrap}
+ol{margin:0;padding:0 18px 14px 42px}
+li{padding:9px 0;border-top:1px solid var(--line)}
 li .ta{display:block;font-size:14px}
-.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 0;font-size:12px;text-align:center}
-.scale div{background:var(--soft);border-radius:8px;padding:8px 4px}
-.scale b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
-.note{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14px}
-footer{padding:28px 0 56px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 0;font-size:12px;text-align:center}
+.scale div{border:1px solid var(--line);border-radius:10px;padding:9px 4px;background:var(--card)}
+.scale b{display:block;font-size:17px;color:var(--gold);font-variant-numeric:tabular-nums}
+.note{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--mute)}
+footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+.in>*{opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.in>*:nth-child(1){animation-delay:.05s}.in>*:nth-child(2){animation-delay:.2s}.in>*:nth-child(3){animation-delay:.32s}.in>*:nth-child(4){animation-delay:.44s}.in>*:nth-child(5){animation-delay:.58s}.in>*:nth-child(6){animation-delay:.72s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in>*{opacity:1}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-
-
+<div class="bg"></div><div class="orb o1"></div><div class="orb o2"></div>
 <div class="w">
-<header class="hero">
-  <span class="tag">BBA final-year research</span>
-  <h1>Social media marketing and how college students buy</h1>
-  <p class="ta" style="margin:0 0 12px">சமூக ஊடக விளம்பரங்களும் கல்லூரி மாணவர்களின் வாங்கும் முறையும்</p>
-  <p class="lead">We are studying how social media marketing affects what college students choose to buy. Your honest answers will help us complete our project. It takes about 5 minutes.</p>
-  <ul class="facts"><li><b>25</b> questions</li><li><b>~5</b> minutes</li><li><b>150</b> students needed</li><li>English + தமிழ்</li></ul>
-  <a id="go" class="cta" href="#" target="_blank" rel="noopener">Start the survey · தொடங்குங்கள்</a>
-  <p class="by">By Mr. Dinesh (BBA) &amp; Ms. Aarthi (BBA)</p>
+<header class="hero in">
+  <div><span class="tag">BBA final-year research</span></div>
+  <h1>Social media marketing and how <em>college students</em> buy</h1>
+  <p class="ta" style="margin:0">சமூக ஊடக விளம்பரங்களும் கல்லூரி மாணவர்களின் வாங்கும் முறையும்</p>
+  <div class="names">
+    <div class="nm"><small>Researcher</small><b>Mr. Dinesh</b><span>BBA</span></div>
+    <div class="nm"><small>Researcher</small><b>Ms. Aarthi</b><span>BBA</span></div>
+  </div>
+  <div>
+    <p class="lead">Your honest answers help us complete our final-year project. It takes about 5 minutes.</p>
+    <ul class="facts"><li><b>25</b> questions</li><li><b>~5</b> minutes</li><li><b>150</b> students</li><li>English + தமிழ்</li></ul>
+    <a id="go" class="cta" href="#" target="_blank" rel="noopener">Start the survey · தொடங்குங்கள்</a>
+  </div>
 </header>
 
-<section>
+<section class="rv">
   <h2>Who can take part</h2>
   <p>Any college student who uses social media (Instagram, YouTube, WhatsApp, Facebook, X, Snapchat and others).</p>
   <p class="ta">சமூக ஊடகம் பயன்படுத்தும் எந்த கல்லூரி மாணவரும் பங்கேற்கலாம்.</p>
 </section>
 
-<section>
+<section class="rv">
   <h2>What we will ask</h2>
   <p class="ta">என்ன கேட்கப்படும்</p>
   <div id="qs"></div>
   <div class="scale" aria-label="Rating scale"></div>
 </section>
 
-<section>
+<section class="rv">
   <h2>Your privacy</h2>
   <div class="note">Answers are used only for this academic study and shown as combined results. We do not ask for your name, phone number or email.<br><span class="ta">உங்கள் பதில்கள் இந்த படிப்பிற்கு மட்டுமே பயன்படுத்தப்படும். பெயர், போன் எண், மின்னஞ்சல் கேட்கப்படாது.</span></div>
 </section>
 
-<footer>Final-year BBA project · Thank you for your time 💙 · நன்றி</footer>
+<footer>Final-year BBA project · Thank you for your time · நன்றி</footer>
 </div>
 
 <script>
-/* ✏️ Paste the Google Form link here */
+document.documentElement.classList.add('js');
+/* Google Form link */
 const FORM_URL="https://forms.gle/wuS839AFB4StJPhS8";
 
+/* ---------- sound (WebAudio) ---------- */
+let AC;
+function tone(f,t,d,type,v){try{const C=window.AudioContext||window.webkitAudioContext;AC=AC||new C();if(AC.state==='suspended')AC.resume();
+ const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=type||'sine';o.frequency.value=f;
+ g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.2,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+d);
+ o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
+const chime=()=>[523.3,659.3,784,1046.5].forEach((f,i)=>{tone(f,i*.08,.5,'triangle',.22);tone(f*2,i*.08,.3,'sine',.06)});
+const tick=()=>tone(900,0,.07,'triangle',.12);
+
+/* ---------- questions ---------- */
 const data=[
  {t:"A. Personal information",ta:"தனிப்பட்ட தகவல்",q:[
   ["Age group","வயது"],["Gender","பாலினம்"],["Course and year of study","படிப்பு மற்றும் ஆண்டு"],["Place of residence (urban / semi-urban / rural)","வசிக்கும் இடம் (நகரம் / புறநகர் / கிராமம்)"],["Monthly pocket money","மாத செலவுத் தொகை"]]},
@@ -91,11 +131,24 @@ const data=[
 ];
 const root=document.getElementById('qs');let n=0;
 data.forEach((s,i)=>{const d=document.createElement('details');if(i===0)d.open=true;
- d.innerHTML=`<summary><span>${s.t}<span class="ta" style="display:block;font-size:14px;font-weight:400">${s.ta}</span></span><span class="n">${s.q.length} questions</span></summary><ol start="${n+1}">${s.q.map(q=>`<li>${q[0]}<span class="ta">${q[1]}</span></li>`).join('')}</ol>`;n+=s.q.length;root.appendChild(d)});
+ d.innerHTML=`<summary><span>${s.t}<span class="ta" style="display:block;font-size:14px;font-weight:400">${s.ta}</span></span><span class="n">${s.q.length} questions</span></summary><ol start="${n+1}">${s.q.map(q=>`<li>${q[0]}<span class="ta">${q[1]}</span></li>`).join('')}</ol>`;n+=s.q.length;
+ d.addEventListener('toggle',tick);root.appendChild(d)});
 document.querySelector('.scale').innerHTML=[["1","Strongly disagree"],["2","Disagree"],["3","Neutral"],["4","Agree"],["5","Strongly agree"]].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+
+/* ---------- button: sound + ripple, then the form opens ---------- */
 const go=document.getElementById('go');
 if(FORM_URL)go.href=FORM_URL;else{go.setAttribute('aria-disabled','true');go.textContent="Form link coming soon";go.addEventListener('click',e=>e.preventDefault())}
-</script>
+go.addEventListener('click',e=>{
+  if(go.getAttribute('aria-disabled')==='true')return;
+  chime();
+  const r=go.getBoundingClientRect(),z=Math.max(r.width,r.height),s=document.createElement('span');
+  s.className='rip';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;
+  go.appendChild(s);setTimeout(()=>s.remove(),700);
+});
 
+/* ---------- reveal on scroll ---------- */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('on'));
+</script>
 </body>
 </html>
