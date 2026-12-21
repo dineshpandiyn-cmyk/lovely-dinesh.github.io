@@ -2,627 +2,100 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google-site-verification" content="FaFBex6JLWQbOv3EnqzdnWIbsgT0Mt6WefKf9xEHdrI" />
-<meta name="description" content="Lovely Dinesh makes paid Reels, AI story videos, photo edits, posters, resumes and documents. Message on Instagram for orders and quotes.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#090b0f">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Lovely Dinesh | Video editing, AI videos and design">
-<meta property="og:description" content="Paid Reels, AI story videos, photo edits, posters and documents. Message on Instagram for orders and quotes.">
-<title>Lovely Dinesh | Video editing, AI videos and design</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Student survey</title>
+<meta name="description" content="A bilingual English and Tamil landing page for a final-year BBA research survey on social media marketing and college students' buying behaviour. Shows the study purpose, what it asks in three sections, a privacy note and a button to the Google Form. Clean light design that also has a dark mode.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-@font-face{font-family:"Fredoka";font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/fredoka-latin-wght-normal.woff2) format("woff2")}
-@font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/caveat-latin-wght-normal.woff2) format("woff2")}
-:root{
-  --reel:#090b0f;
-  --bin:#11151b;
-  --line:#252c37;
-  --text:#eef1f6;
-  --muted:#98a2b3;
-  --playhead:#ff4a3d;
-  --tungsten:#f2b75b;
-  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
-  --cute:"Fredoka",ui-rounded,"Baloo 2",system-ui,sans-serif;
-  --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
-  --body:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-*{box-sizing:border-box}
-html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--reel);color:var(--text);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-img{max-width:100%}
-:focus-visible{outline:3px solid var(--tungsten);outline-offset:3px;border-radius:4px}
-.wrap{width:min(1100px,calc(100% - 36px));margin-inline:auto}
-
-h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0}
-h2{font-size:clamp(2.6rem,6vw,4.4rem);line-height:.92;font-weight:800;letter-spacing:.005em}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:8px;border:1px solid #3a4452;background:transparent;color:var(--text);font:600 1rem/1.2 var(--body);text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
-.btn:hover{border-color:var(--tungsten);transform:translateY(-1px)}
-.btn.primary{background:var(--playhead);border-color:var(--playhead);color:#0b0d11}
-.btn.primary:hover{background:#ff6a5e;border-color:#ff6a5e}
-.btn.sm{padding:8px 14px;font-size:.92rem}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-
-/* Header */
-.bar{display:flex;align-items:center;gap:20px;padding-block:20px}
-.brand{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1;text-transform:uppercase;text-decoration:none;letter-spacing:.01em}
-.bar nav{display:flex;gap:26px;margin-left:auto}
-.bar nav a{color:var(--muted);text-decoration:none;font-size:.95rem;padding:4px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
-.bar nav a:hover{color:var(--text);border-color:var(--tungsten)}
-
-/* 3D cursor-tracking intro */
-.me3d{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;padding-top:12px;border-bottom:1px solid var(--line);background:var(--reel)}
-.me3d-glow{position:absolute;z-index:-1;right:max(2vw,calc((100vw - 1100px) / 2 - 60px));bottom:-18%;width:min(78vmin,760px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(150,104,255,.6),rgba(96,52,210,.28) 55%,transparent 78%)}
-.me3d-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end;gap:24px}
-.me3d-copy{align-self:center;padding-block:40px}
-.me3d-hi{margin:0 0 6px;font-size:1.25rem;color:var(--muted)}
-.me3d-copy h1{font-weight:900;font-size:clamp(4.2rem,11vw,9.4rem);line-height:.84;letter-spacing:-.005em}
-.me3d-bio{max-width:36ch;margin:24px 0 28px;font-size:1.08rem;color:#cfd6e2}
-.me3d-stage{position:relative;width:min(100%,700px);justify-self:end;aspect-ratio:588/480;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
-.me3d-stage img,.me3d-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
-.me3d-stage canvas{opacity:0}
-.me3d-stage canvas.on{opacity:1}
-@media(max-width:760px){
-  .me3d{padding-top:0}
-  .me3d-inner{grid-template-columns:1fr;gap:0}
-  .me3d-stage{order:-1;justify-self:center;width:min(100%,440px);margin-top:12px}
-  .me3d-copy{padding-block:8px 44px}
-  .me3d-glow{right:50%;transform:translateX(50%);bottom:auto;top:2%;width:96vw}
-  .me3d-copy h1{font-size:clamp(3.8rem,19vw,5.6rem)}
-  .me3d-bio{max-width:none}
-}
-
-/* Cute type for the header and intro */
-.brand{font-family:var(--cute);font-weight:600;font-size:1.6rem;text-transform:none;letter-spacing:-.01em}
-.bar nav a{font-family:var(--cute);font-weight:500;font-size:1.02rem}
-.bar .btn,.me3d .btn{font-family:var(--cute);font-weight:600;border-radius:999px}
-.bar .btn.sm{padding:9px 20px;font-size:1rem}
-.me3d .btn{padding:14px 28px;font-size:1.1rem}
-.me3d-hi{margin:0 0 2px;font-family:var(--hand);font-weight:700;font-size:2.1rem;line-height:1;color:#cdbcff}
-.wave{display:inline-block;transform-origin:70% 80%;animation:wave 1.7s .7s 2 ease-in-out}
-@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
-.me3d-copy h1{font-family:var(--cute);font-weight:700;text-transform:none;font-size:clamp(3.8rem,9.6vw,7.8rem);line-height:1;letter-spacing:-.02em;filter:drop-shadow(0 6px 26px rgba(140,100,255,.45))}
-.me3d-copy h1 span{display:block;width:fit-content;padding:0 .12em .08em 0;background:linear-gradient(180deg,#fff 38%,#cdbcff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .8s cubic-bezier(.3,1.7,.5,1) backwards}
-.me3d-copy h1 span:nth-child(2){animation-delay:.14s}
-@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.86)}}
-.me3d-bio{font-family:var(--cute);font-weight:400;font-size:1.18rem;line-height:1.55;color:#d9d3ee}
-@media(max-width:760px){.me3d-copy h1{font-size:clamp(3.4rem,17vw,5rem)}}
-
-/* Light effect on the order buttons */
-.btn.primary{position:relative;overflow:hidden;isolation:isolate;animation:orderGlow 2.6s ease-in-out infinite}
-.btn.primary::after{content:"";position:absolute;z-index:-1;top:-30%;bottom:-30%;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-22deg);animation:orderShine 3.4s ease-in-out infinite}
-@keyframes orderShine{0%,50%{left:-70%}100%{left:140%}}
-@keyframes orderGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,74,61,.5),0 6px 18px -8px rgba(255,74,61,.7)}50%{box-shadow:0 0 0 9px rgba(255,74,61,0),0 10px 30px -6px rgba(255,74,61,.95)}}
-
-/* Sections */
-.sec{padding-block:clamp(64px,9vw,112px)}
-.head{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;align-items:end;margin-bottom:44px}
-.head p{margin:0;max-width:46ch;color:var(--muted)}
-
-/* Services */
-.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.svc{--c:#ff4a3d;position:relative;display:flex;flex-direction:column;min-height:236px;padding:26px 24px 24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#141922,var(--bin));overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
-.svc::before{content:"";position:absolute;left:0;top:0;height:3px;width:34%;background:var(--c);transition:width .45s cubic-bezier(.2,.8,.2,1)}
-.svc::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--c) 0,transparent 68%);opacity:.08;transition:opacity .35s,transform .45s}
-.svc:hover{transform:translateY(-8px);border-color:var(--c);box-shadow:0 18px 40px -14px var(--c)}
-.svc:hover::before{width:100%}
-.svc:hover::after{opacity:.22;transform:scale(1.25)}
-.c-red{--c:#ff5a4d}.c-gold{--c:#f2b75b}.c-blue{--c:#6cb4f0}.c-green{--c:#6fd6a5}
-.ico{display:grid;place-items:center;width:52px;height:52px;border-radius:13px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
-.ico svg{width:26px;height:26px}
-.svc:hover .ico{transform:rotate(-8deg) scale(1.14);background:var(--c);color:#0b0d11}
-.tag{margin:22px 0 4px;font-size:.78rem;font-weight:600;letter-spacing:.02em;color:var(--c)}
-.svc h3{font-family:var(--body);text-transform:none;font-weight:700;font-size:1.4rem;line-height:1.15;letter-spacing:-.015em}
-.desc{margin:10px 0 0;font-size:.97rem;line-height:1.55;color:var(--muted)}
-
-/* Boxes slide in once, staggered */
-.js .svc{opacity:0;transform:translateY(34px)}
-.js .svc.in{opacity:1;transform:none;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
-.js .svc.in:hover{transform:translateY(-8px)}
-
-/* Reels */
-.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.reel{display:flex;flex-direction:column;gap:2px;min-width:0;text-decoration:none}
-.frame{position:relative;display:block;aspect-ratio:9/16;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bin);transition:border-color .25s,transform .3s,box-shadow .3s}
-.frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.frame .play{position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%) scale(.8);opacity:0;transition:opacity .25s,transform .3s}
-.reel:hover .frame,.reel:focus-visible .frame{border-color:var(--tungsten);transform:translateY(-4px);box-shadow:0 16px 36px -14px var(--tungsten)}
-.reel:hover .frame img{transform:scale(1.05)}
-.reel:hover .play,.reel:focus-visible .play{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.reel b{display:block;margin-top:10px;font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1;text-transform:uppercase;color:var(--text)}
-.reel .go{font-size:.88rem;color:var(--muted)}
-
-/* About */
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
-.portrait{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:14px}
-.portrait img{display:block;width:100%;height:auto}
-.about h2{margin-bottom:22px}
-.about p{max-width:52ch;margin:0 0 14px;color:#cfd6e2}
-.tools{margin:28px 0}
-.tools div{display:grid;grid-template-columns:90px 1fr;gap:16px;padding-block:12px;border-top:1px solid var(--line)}
-.tools div:last-child{border-bottom:1px solid var(--line)}
-.tools dt{font-weight:600;color:var(--tungsten)}
-.tools dd{margin:0;color:var(--muted)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pair img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);border-radius:12px}
-
-/* Certificates */
-.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.svc.cert{min-height:0;padding:14px 14px 22px}
-.cert-shot{display:block;position:relative;overflow:hidden;border-radius:10px;background:#fff;aspect-ratio:1200/927;margin-bottom:6px;cursor:zoom-in}
-.cert-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.svc.cert:hover .cert-shot img{transform:scale(1.04)}
-.svc.cert .tag,.svc.cert h3,.svc.cert .desc,.svc.cert .verify{margin-inline:10px}
-.svc.cert .tag{margin-top:16px}
-.svc.cert h3{font-size:1.2rem}
-.svc.cert .desc{margin-top:8px;font-size:.93rem}
-.verify{align-self:flex-start;margin-top:12px;font-weight:600;color:var(--c);text-decoration:none;border-bottom:1px solid currentColor}
-.verify:hover{filter:brightness(1.2)}
-.certbox{width:min(94vw,1100px);max-height:92vh;padding:0;border:0;background:transparent;overflow:visible}
-.certbox::backdrop{background:rgba(5,6,10,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.certbox img{display:block;width:100%;height:auto;max-height:88vh;object-fit:contain;border-radius:12px;background:#fff}
-.certx{position:absolute;top:-14px;right:-6px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #3a4452;background:#11151b;color:var(--text);font:600 1rem/1 var(--body);cursor:pointer}
-.certx:hover{border-color:var(--tungsten)}
-@media(max-width:760px){.certs{grid-template-columns:1fr}.certx{top:-18px;right:2px}}
-
-/* Contact */
-.contact{padding:clamp(28px,6vw,64px);border:1px solid var(--line);border-radius:16px;background:var(--bin)}
-.contact h2{font-size:clamp(3.2rem,10vw,8rem);line-height:.88;font-weight:900}
-.contact p{max-width:52ch;margin:22px 0 28px;color:var(--muted)}
-.profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.prof{min-height:0;padding:24px;background:linear-gradient(180deg,#171c26,#10141b)}
-.prof .who{display:flex;align-items:center;gap:14px}
-.prof .ico{background:#fff;border-color:#fff}
-.prof .ico img{display:block;width:34px;height:34px}
-.svc.prof:hover .ico{background:#fff}
-.prof .who h3{font-size:1.2rem;overflow-wrap:anywhere}
-.contact .prof .tag{margin:2px 0 0;max-width:none}
-.contact .prof .desc{margin:18px 0 22px;max-width:44ch;color:#c3ccda}
-.prof .btn{align-self:flex-start;margin-top:auto}
-.more{margin-top:18px}
-
-.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px 40px;color:var(--muted);font-size:.9rem}
-
-/* Small screens */
-@media(max-width:900px){
-  .svcs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;margin-inline:-18px;padding:0 18px 12px}
-  .reel{flex:0 0 min(62vw,240px);scroll-snap-align:start}
-}
-@media(max-width:760px){
-  .bar nav{display:none}
-  .bar .btn{margin-left:auto}
-  .svcs,.profiles{grid-template-columns:1fr}
-  .svc{min-height:0}
-  .head,.about{grid-template-columns:1fr}
-  .head{margin-bottom:32px}
-  .about{gap:36px}
-  .tools div{grid-template-columns:70px 1fr}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js .svc{opacity:1;transform:none}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
+/* Layout: single calm column, hero with the call to action, then three collapsible question sections. */
+:root{--bg:#f6f7fb;--card:#fff;--fg:#14172b;--mute:#5b6180;--line:#e2e5f0;--accent:#2f4bff;--accent-fg:#fff;--soft:#eaeeff;--ok:#12805c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#171a30;--fg:#eceefa;--mute:#a1a6c4;--line:#2a2e4a;--accent:#7b8dff;--accent-fg:#0e1020;--soft:#1f2347;--ok:#4cd6a4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1020;--card:#171a30;--fg:#eceefa;--mute:#a1a6c4;--line:#2a2e4a;--accent:#7b8dff;--accent-fg:#0e1020;--soft:#1f2347;--ok:#4cd6a4;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,"Noto Sans Tamil",system-ui,sans-serif;padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.w{max-width:720px;margin:0 auto}
+h1,h2{font-family:"Space Grotesk","Noto Sans Tamil",sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+.ta{font-family:"Noto Sans Tamil",Inter,sans-serif;color:var(--mute)}
+header.hero{padding:56px 0 32px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:99px;font-weight:600}
+h1{font-size:clamp(28px,6vw,44px);margin:16px 0 8px;font-weight:700}
+.lead{color:var(--mute);margin:0 0 20px;max-width:56ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 24px;padding:0;list-style:none;font-size:14px;color:var(--mute)}
+.facts li{border:0;padding:0}.facts b{color:var(--fg);font-variant-numeric:tabular-nums}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:600;padding:14px 26px;border-radius:12px;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.cta[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.cta:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.by{margin-top:14px;font-size:14px;color:var(--mute)}
+section{padding:28px 0;border-top:1px solid var(--line)}
+h2{font-size:22px;margin-bottom:6px}
+p{margin:.4em 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span.n{color:var(--mute);font-weight:400;font-size:14px;white-space:nowrap}
+ol{margin:0;padding:0 16px 14px 40px}
+li{padding:8px 0;border-top:1px solid var(--line)}
+li .ta{display:block;font-size:14px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 0;font-size:12px;text-align:center}
+.scale div{background:var(--soft);border-radius:8px;padding:8px 4px}
+.scale b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.note{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14px}
+footer{padding:28px 0 56px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 
-<header class="wrap bar">
-  <a class="brand" href="#top">Lovely Dinesh</a>
-  <nav aria-label="Main">
-    <a href="#services">Services</a>
-    <a href="#reels">Reels</a>
-    <a href="#about">About</a>
-    <a href="#certificates">Certificates</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <a class="btn sm primary" href="https://www.instagram.com/dr_story_nest/" target="_blank" rel="noopener noreferrer">Order</a>
+
+<div class="w">
+<header class="hero">
+  <span class="tag">BBA final-year research</span>
+  <h1>Social media marketing and how college students buy</h1>
+  <p class="ta" style="margin:0 0 12px">சமூக ஊடக விளம்பரங்களும் கல்லூரி மாணவர்களின் வாங்கும் முறையும்</p>
+  <p class="lead">We are studying how social media marketing affects what college students choose to buy. Your honest answers will help us complete our project. It takes about 5 minutes.</p>
+  <ul class="facts"><li><b>25</b> questions</li><li><b>~5</b> minutes</li><li><b>150</b> students needed</li><li>English + தமிழ்</li></ul>
+  <a id="go" class="cta" href="#" target="_blank" rel="noopener">Start the survey · தொடங்குங்கள்</a>
+  <p class="by">By Dinesh &amp; Arthi · BBA</p>
 </header>
 
-<main id="top">
-
-<section class="me3d" aria-labelledby="me-title">
-  <div class="me3d-glow" aria-hidden="true"></div>
-  <div class="wrap me3d-inner">
-    <div class="me3d-copy">
-      <p class="me3d-hi">Hi, I'm <span class="wave" aria-hidden="true">👋</span></p>
-      <h1 id="me-title"><span>Lovely</span> <span>Dinesh</span></h1>
-      <p class="me3d-bio">Video editor and creative designer. I turn your idea into Reels, AI story videos, photo edits and designs. All work is paid.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://www.instagram.com/dr_story_nest/" target="_blank" rel="noopener noreferrer">Order now</a>
-        <a class="btn" href="#contact">Let's talk</a>
-      </div>
-    </div>
-    <div class="me3d-stage">
-      <img class="me3d-still" src="assets/3d/frames/center.webp" alt="3D portrait of Lovely Dinesh in a black jacket and white T-shirt" width="588" height="480" fetchpriority="high">
-      <canvas id="me3d" width="588" height="480" role="img" aria-label="3D portrait of Lovely Dinesh that follows your cursor"></canvas>
-    </div>
-  </div>
+<section>
+  <h2>Who can take part</h2>
+  <p>Any college student who uses social media (Instagram, YouTube, WhatsApp, Facebook, X, Snapchat and others).</p>
+  <p class="ta">சமூக ஊடகம் பயன்படுத்தும் எந்த கல்லூரி மாணவரும் பங்கேற்கலாம்.</p>
 </section>
 
-
-<section class="sec" id="services">
-  <div class="wrap">
-    <div class="head">
-      <h2>My paid work</h2>
-      <p>Every service here is paid. Message me on Instagram with your idea and I'll reply with the details and the price.</p>
-    </div>
-
-    <div class="svcs">
-      <article class="svc c-red">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span>
-        <p class="tag">Video</p>
-        <h3>Video editing</h3>
-        <p class="desc">YouTube videos, Instagram Reels, event videos, titles and thumbnails.</p>
-      </article>
-      <article class="svc c-red">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
-        <p class="tag">Video</p>
-        <h3>AI video creation</h3>
-        <p class="desc">AI story videos, Shorts, special occasion videos, AI visuals and effects.</p>
-      </article>
-      <article class="svc c-red">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="M8.2 10.8l6.6-3.6M8.2 13.2l6.6 3.6"/></svg></span>
-        <p class="tag">Video</p>
-        <h3>Social media content</h3>
-        <p class="desc">Posts, banners, Reels, profile design and content ideas.</p>
-      </article>
-      <article class="svc c-gold">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></span>
-        <p class="tag">Design</p>
-        <h3>Photo editing</h3>
-        <p class="desc">Birthday photos, photo enhancement and social media designs.</p>
-      </article>
-      <article class="svc c-gold">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span>
-        <p class="tag">Design</p>
-        <h3>Poster and banner design</h3>
-        <p class="desc">Business posters, festival banners, social posts and custom designs.</p>
-      </article>
-      <article class="svc c-gold">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8.5" cy="11" r="1.8"/><path d="M13 10h5M13 13.5h4M6 15.5h5"/></svg></span>
-        <p class="tag">Design</p>
-        <h3>Visiting card design</h3>
-        <p class="desc">Business cards, professional layouts, print-ready files and variations.</p>
-      </article>
-      <article class="svc c-blue">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></svg></span>
-        <p class="tag">Office</p>
-        <h3>MS Word and documents</h3>
-        <p class="desc">Typing, formatting, PDF files and document editing.</p>
-      </article>
-      <article class="svc c-blue">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9.5" r="2.5"/><path d="M7.5 17c.8-2.2 2.5-3.2 4.5-3.2s3.7 1 4.5 3.2"/></svg></span>
-        <p class="tag">Office</p>
-        <h3>Resume preparation</h3>
-        <p class="desc">Professional formatting, a clean modern design and editable files.</p>
-      </article>
-      <article class="svc c-blue">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M9 4v16M15 4v16"/></svg></span>
-        <p class="tag">Office</p>
-        <h3>MS Excel</h3>
-        <p class="desc">Basic formulas, spreadsheets, data entry and data management.</p>
-      </article>
-      <article class="svc c-blue">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12.5l3-3 2.5 2 3.5-4"/></svg></span>
-        <p class="tag">Office</p>
-        <h3>PowerPoint presentations</h3>
-        <p class="desc">Study and business presentations, creative slides and editable files.</p>
-      </article>
-      <article class="svc c-blue">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 17.5c3-1 4-4 3-6.5-.9 2.5.4 5 3.5 5.5"/></svg></span>
-        <p class="tag">Office</p>
-        <h3>PDF formatting</h3>
-        <p class="desc">PDF conversion, merge or split, and clean professional layouts.</p>
-      </article>
-      <article class="svc c-blue">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8l1.3 1.3L12 7M8.5 13l1.3 1.3L12 12M14 8.5h2.5M14 13.5h2.5"/></svg></span>
-        <p class="tag">Office</p>
-        <h3>Google Forms</h3>
-        <p class="desc">Registration forms, survey forms and response setup.</p>
-      </article>
-      <article class="svc c-blue">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h9l3 3v11H5z"/><path d="M9 3h8l3 3v11"/><path d="M8 13h6M8 16.5h6"/></svg></span>
-        <p class="tag">Office</p>
-        <h3>Google Docs and Sheets</h3>
-        <p class="desc">Document editing, sheet management, collaboration support and file sharing.</p>
-      </article>
-      <article class="svc c-green">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 5l9 4.5-9 4.5z"/><path d="M7 12v4.5c1.4 1.4 3.2 2 5 2s3.6-.6 5-2V12"/><path d="M21 9.5V15"/></svg></span>
-        <p class="tag">Student and web</p>
-        <h3>College project support</h3>
-        <p class="desc">Report formatting, presentation design, assignment formatting and study guidance.</p>
-      </article>
-      <article class="svc c-green">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6"/><circle cx="8.5" cy="6.5" r=".6"/><path d="M8.5 14l-2 2 2 2M15.5 14l2 2-2 2M13 13l-2 6"/></svg></span>
-        <p class="tag">Student and web</p>
-        <h3>Basic website creation</h3>
-        <p class="desc">Portfolio and personal websites, HTML and CSS, simple responsive pages.</p>
-      </article>
-    </div>
-  </div>
+<section>
+  <h2>What we will ask</h2>
+  <p class="ta">என்ன கேட்கப்படும்</p>
+  <div id="qs"></div>
+  <div class="scale" aria-label="Rating scale"></div>
 </section>
 
-<section class="sec" id="reels">
-  <div class="wrap">
-    <div class="head">
-      <h2>Watch the Reels</h2>
-      <p>Five Reels I edited. Tap any frame to watch the original on Instagram. Want one like it? Send me a message.</p>
-    </div>
-    <div class="reels">
-      <a class="reel" href="https://www.instagram.com/reel/DcOSOjZoeMT/" target="_blank" rel="noopener noreferrer" aria-label="Watch Reel 1 on Instagram">
-        <span class="frame"><img src="assets/reel-1.jpg" alt="Tamil Reel cover: a young woman refusing a tiffin box from her mother, with the title Ammavin Anbu" width="720" height="1280" loading="lazy"><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(0,0,0,.45)" stroke="rgba(255,255,255,.8)"/><path d="M26 20v24l20-12z" fill="#fff"/></svg></span>
-        <b>Reel 1</b><span class="go">Watch on Instagram</span>
-      </a>
-      <a class="reel" href="https://www.instagram.com/reel/DdEL5rCJakv/" target="_blank" rel="noopener noreferrer" aria-label="Watch Reel 2 on Instagram">
-        <span class="frame"><img src="assets/reel-2.jpg" alt="Tamil Reel cover: a crying boy with folded hands beside a cow and her calf at sunset" width="720" height="1280" loading="lazy"><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(0,0,0,.45)" stroke="rgba(255,255,255,.8)"/><path d="M26 20v24l20-12z" fill="#fff"/></svg></span>
-        <b>Reel 2</b><span class="go">Watch on Instagram</span>
-      </a>
-      <a class="reel" href="https://www.instagram.com/reel/Dc5xiHmIcC8/" target="_blank" rel="noopener noreferrer" aria-label="Watch Reel 3 on Instagram">
-        <span class="frame"><img src="assets/reel-3.jpg" alt="Tamil Reel cover: a stone temple step with a sad face, people walking up to a temple behind it" width="720" height="1280" loading="lazy"><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(0,0,0,.45)" stroke="rgba(255,255,255,.8)"/><path d="M26 20v24l20-12z" fill="#fff"/></svg></span>
-        <b>Reel 3</b><span class="go">Watch on Instagram</span>
-      </a>
-      <a class="reel" href="https://www.instagram.com/reel/Dck8ZiiIT39/" target="_blank" rel="noopener noreferrer" aria-label="Watch Reel 4 on Instagram">
-        <span class="frame"><img src="assets/reel-4.jpg" alt="Tamil Reel cover: a polluted riverbank with a cow among festival waste, and a Ganesh idol in the water" width="720" height="1280" loading="lazy"><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(0,0,0,.45)" stroke="rgba(255,255,255,.8)"/><path d="M26 20v24l20-12z" fill="#fff"/></svg></span>
-        <b>Reel 4</b><span class="go">Watch on Instagram</span>
-      </a>
-      <a class="reel" href="https://www.instagram.com/reel/Dd3yUyUP6pe/" target="_blank" rel="noopener noreferrer" aria-label="Watch Reel 5 on Instagram">
-        <span class="frame"><img src="assets/reel-5.jpg" alt="Dinesh sitting on a blue sports bike at the beach under a cloudy sky" width="720" height="1280" loading="lazy"><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(0,0,0,.45)" stroke="rgba(255,255,255,.8)"/><path d="M26 20v24l20-12z" fill="#fff"/></svg></span>
-        <b>Reel 5</b><span class="go">Watch on Instagram</span>
-      </a>
-    </div>
-  </div>
+<section>
+  <h2>Your privacy</h2>
+  <div class="note">Answers are used only for this academic study and shown as combined results. We do not ask for your name, phone number or email.<br><span class="ta">உங்கள் பதில்கள் இந்த படிப்பிற்கு மட்டுமே பயன்படுத்தப்படும். பெயர், போன் எண், மின்னஞ்சல் கேட்கப்படாது.</span></div>
 </section>
 
-<section class="sec" id="about">
-  <div class="wrap about">
-    <figure class="portrait">
-      <img src="assets/portrait.jpg" alt="Painted-style portrait of Dinesh in a green shirt, looking to the side" width="1024" height="1536" loading="lazy">
-    </figure>
-    <div>
-      <h2>Hi, I'm Dinesh.</h2>
-      <p>I edit videos, design posters and handle everyday digital work for paid orders. Most jobs start with a rough idea, a reference or a script, and I take it from there.</p>
-      <p>I use AI tools next to regular editing, so an AI story video, a birthday edit or a banner can start from a single sentence from you.</p>
-      <dl class="tools">
-        <div><dt>Edit</dt><dd>Video, photos, posters and AI video workflows</dd></div>
-        <div><dt>Office</dt><dd>Word, Excel, PowerPoint, PDF, Google Forms, Docs and Sheets</dd></div>
-        <div><dt>Build</dt><dd>Basic responsive websites in HTML and CSS</dd></div>
-      </dl>
-      <div class="pair">
-        <img src="assets/beach.jpg" alt="Dinesh in a teal shirt sitting on rocks by the sea" width="1086" height="1448" loading="lazy">
-        <img src="assets/bike.jpg" alt="Dinesh on a blue sports bike at the beach" width="1400" height="1400" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="certificates">
-  <div class="wrap">
-    <div class="head">
-      <h2>Certificates</h2>
-      <p>Courses I finished and was tested on. Tap a certificate to see it full size.</p>
-    </div>
-    <div class="certs">
-      <article class="svc cert c-gold">
-        <a class="cert-shot" href="assets/certs/hubspot-digital-marketing.jpg" target="_blank" rel="noopener noreferrer" data-title="Digital Marketing Certified" aria-label="View the Digital Marketing Certified certificate full size">
-          <img src="assets/certs/hubspot-digital-marketing.jpg" alt="HubSpot Digital Marketing certificate for K. Dinesh" width="1200" height="927" loading="lazy">
-        </a>
-        <p class="tag">HubSpot Academy</p>
-        <h3>Digital Marketing Certified</h3>
-        <p class="desc">Valid Sep 10, 2026 to Oct 9, 2028</p>
-        <p class="desc">Certification code e919612c0c294f6693dbd3b5e9937f2d</p>
-      </article>
-      <article class="svc cert c-blue">
-        <a class="cert-shot" href="assets/certs/ibm-ai-fundamentals.jpg" target="_blank" rel="noopener noreferrer" data-title="AI Fundamentals: Foundations for Understanding AI" aria-label="View the AI Fundamentals: Foundations for Understanding AI certificate full size">
-          <img src="assets/certs/ibm-ai-fundamentals.jpg" alt="IBM SkillsBuild certificate for K Dinesh, AI Fundamentals: Foundations for Understanding AI" width="1200" height="927" loading="lazy">
-        </a>
-        <p class="tag">IBM SkillsBuild</p>
-        <h3>AI Fundamentals: Foundations for Understanding AI</h3>
-        <p class="desc">Issued Sep 12, 2026</p><a class="verify" href="https://www.credly.com/go/BVkvOvoE" target="_blank" rel="noopener noreferrer">Verify on Credly</a>
-      </article>
-      <article class="svc cert c-green">
-        <a class="cert-shot" href="assets/certs/google-analytics.jpg" target="_blank" rel="noopener noreferrer" data-title="Google Analytics Certification (2026)" aria-label="View the Google Analytics Certification (2026) certificate full size">
-          <img src="assets/certs/google-analytics.jpg" alt="Google Analytics Certification (2026) for K. Dinesh" width="1200" height="927" loading="lazy">
-        </a>
-        <p class="tag">Google</p>
-        <h3>Google Analytics Certification (2026)</h3>
-        <p class="desc">Issued Sep 10, 2026, expires Sep 10, 2027</p>
-        <p class="desc">Certificate ID 193767436</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<dialog class="certbox" id="certbox" aria-label="Certificate">
-  <form method="dialog"><button class="certx" aria-label="Close">&#10005;</button></form>
-  <img id="certimg" alt="">
-</dialog>
-
-<section class="sec" id="contact">
-  <div class="wrap">
-    <div class="contact">
-      <h2>Send me<br>your idea.</h2>
-      <p>All services are paid. Tell me what you need and share a reference or script. I'll reply with the details and the price.</p>
-      <div class="profiles">
-        <article class="svc c-red prof">
-          <div class="who">
-            <span class="ico"><img src="assets/instagram.png" alt="" width="160" height="160"></span>
-            <div><h3>dr_story_nest</h3><p class="tag">Work Instagram</p></div>
-          </div>
-          <p class="desc">Paid video editing, AI story videos, photo edits and designs. Send a message here for orders and quotes.</p>
-          <a class="btn primary" href="https://www.instagram.com/dr_story_nest/" target="_blank" rel="noopener noreferrer">Order on Instagram</a>
-        </article>
-        <article class="svc c-blue prof">
-          <div class="who">
-            <span class="ico"><img src="assets/instagram.png" alt="" width="160" height="160"></span>
-            <div><h3>lovely__dinesh__tgr</h3><p class="tag">Personal Instagram</p></div>
-          </div>
-          <p class="desc">Lovely Dinesh's personal page.</p>
-          <a class="btn" href="https://www.instagram.com/lovely__dinesh__tgr/" target="_blank" rel="noopener noreferrer">Open profile</a>
-        </article>
-      </div>
-      <div class="actions more">
-        <a class="btn" href="https://www.linkedin.com/in/k-dinesh-a489623a4/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn" href="https://github.com/dineshpandiyn-cmyk" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="wrap foot">
-  <span>&copy; <span id="year">2026</span> Lovely Dinesh</span>
-  <span>Paid video, photo and digital services</span>
-</footer>
+<footer>Final-year BBA project · Thank you for your time 💙 · நன்றி</footer>
+</div>
 
 <script>
-(function(){
-  document.getElementById('year').textContent = new Date().getFullYear();
+/* ✏️ Paste the Google Form link here */
+const FORM_URL="";
 
-
-  // Service boxes slide in once as they enter the screen
-  var boxes = [].slice.call(document.querySelectorAll('.svc'));
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) {
-    boxes.forEach(function(b){ b.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        var i = boxes.indexOf(e.target) % 3;
-        e.target.style.transitionDelay = (i * 90) + 'ms';
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-        setTimeout(function(){ e.target.style.transitionDelay = ''; }, 1000);
-      });
-    }, {threshold: .15});
-    boxes.forEach(function(b){ io.observe(b); });
-  }
-})();
+const data=[
+ {t:"A. Personal information",ta:"தனிப்பட்ட தகவல்",q:[
+  ["Age group","வயது"],["Gender","பாலினம்"],["Course and year of study","படிப்பு மற்றும் ஆண்டு"],["Place of residence (urban / semi-urban / rural)","வசிக்கும் இடம் (நகரம் / புறநகர் / கிராமம்)"],["Monthly pocket money","மாத செலவுத் தொகை"]]},
+ {t:"B. Social media usage",ta:"சமூக ஊடக பயன்பாடு",q:[
+  ["Which platforms do you use most?","எந்த தளங்களை அதிகம் பயன்படுத்துகிறீர்கள்?"],["How many hours a day do you spend on social media?","ஒரு நாளில் எத்தனை மணி நேரம் செலவிடுகிறீர்கள்?"],["Do you follow brands or online shops?","பிராண்டுகள் அல்லது ஆன்லைன் கடைகளை பின்தொடர்கிறீர்களா?"],["Have you bought anything after seeing it on social media?","சமூக ஊடகத்தில் பார்த்து ஏதாவது வாங்கியிருக்கிறீர்களா?"],["What do you buy most often (fashion, food, gadgets, other)?","அதிகமாக எதை வாங்குகிறீர்கள்?"]]},
+ {t:"C. Marketing and buying behaviour",ta:"விளம்பரமும் வாங்கும் நடத்தையும்",q:[
+  ["Social media ads attract my attention.","சமூக ஊடக விளம்பரங்கள் என் கவனத்தை ஈர்க்கின்றன."],["Influencer recommendations affect my buying decisions.","இன்ஃபுளுயன்சர் பரிந்துரைகள் என் முடிவை பாதிக்கின்றன."],["Customer reviews and comments make me trust a product.","விமர்சனங்கள் ஒரு பொருளின் மேல் நம்பிக்கை தருகின்றன."],["Discounts and offers shown online make me buy.","ஆன்லைன் தள்ளுபடிகள் வாங்க தூண்டுகின்றன."],["I search for more details before buying a product I saw online.","ஆன்லைனில் பார்த்த பொருளை வாங்கும் முன் மேலும் தேடுவேன்."],["Brand pages on social media make me aware of new products.","பிராண்ட் பக்கங்கள் புதிய பொருட்களை அறிய உதவுகின்றன."],["Friends' posts and stories influence what I buy.","நண்பர்களின் பதிவுகள் என் வாங்கும் முடிவை பாதிக்கின்றன."],["Video content (reels, shorts) makes me interested in a product.","ரீல்ஸ், ஷார்ட்ஸ் வீடியோக்கள் ஆர்வத்தை தூண்டுகின்றன."],["I sometimes buy things I did not plan to buy because of social media.","சமூக ஊடகத்தால் திட்டமிடாததையும் வாங்குகிறேன்."],["Attractive pictures and design influence my choice.","கவர்ச்சியான படங்கள் என் தேர்வை பாதிக்கின்றன."],["I prefer brands that talk to customers online.","ஆன்லைனில் வாடிக்கையாளருடன் பேசும் பிராண்டுகளை விரும்புகிறேன்."],["I trust brands more when they are active on social media.","சமூக ஊடகத்தில் செயலில் உள்ள பிராண்டுகளை அதிகம் நம்புகிறேன்."],["Social media marketing gives me enough information to compare products.","பொருட்களை ஒப்பிட போதுமான தகவல் கிடைக்கிறது."],["I am satisfied with products I bought after seeing social media ads.","விளம்பரம் பார்த்து வாங்கிய பொருட்களில் திருப்தி."],["I would recommend a product to others after buying it through social media.","சமூக ஊடகம் மூலம் வாங்கியதை மற்றவர்களுக்கு பரிந்துரைப்பேன்."]]}
+];
+const root=document.getElementById('qs');let n=0;
+data.forEach((s,i)=>{const d=document.createElement('details');if(i===0)d.open=true;
+ d.innerHTML=`<summary><span>${s.t}<span class="ta" style="display:block;font-size:14px;font-weight:400">${s.ta}</span></span><span class="n">${s.q.length} questions</span></summary><ol start="${n+1}">${s.q.map(q=>`<li>${q[0]}<span class="ta">${q[1]}</span></li>`).join('')}</ol>`;n+=s.q.length;root.appendChild(d)});
+document.querySelector('.scale').innerHTML=[["1","Strongly disagree"],["2","Disagree"],["3","Neutral"],["4","Agree"],["5","Strongly agree"]].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+const go=document.getElementById('go');
+if(FORM_URL)go.href=FORM_URL;else{go.setAttribute('aria-disabled','true');go.textContent="Form link coming soon";go.addEventListener('click',e=>e.preventDefault())}
 </script>
-<script>
-(function(){
-  var canvas = document.getElementById('me3d');
-  if (!canvas || !canvas.getContext) return;
-  // Reduced motion: keep the still portrait, no tracking
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var still = document.querySelector('.me3d-still');
-  var section = document.querySelector('.me3d');
-  var ctx = canvas.getContext('2d');
-  var N = 64, STEP = 360 / N, base = 'assets/3d/frames/';
-  var frames = [], center = new Image(), loaded = 0, failed = false;
-  var touchOnly = window.matchMedia('(hover: none)').matches;
-  var pointer = {x: 0, y: 0}, moved = false, inside = true;
-
-  function onLoad(){ loaded++; if (!failed && loaded === N + 1) start(); }
-  function onError(){ failed = true; }
-  center.onload = onLoad; center.onerror = onError; center.src = base + 'center.webp';
-  for (var i = 0; i < N; i++) {
-    var im = new Image();
-    im.onload = onLoad; im.onerror = onError;
-    im.src = base + 'f' + (i < 10 ? '0' + i : i) + '.webp';
-    frames.push(im);
-  }
-
-  function draw(img){ ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0); }
-
-  function start(){
-    draw(center);
-    canvas.classList.add('on');
-    still.style.visibility = 'hidden';
-
-    var touching = false, touchEnd = 0;
-    if (!touchOnly) {
-      window.addEventListener('pointermove', function(e){
-        if (e.pointerType === 'touch') return;
-        pointer.x = e.clientX; pointer.y = e.clientY; moved = true; inside = true;
-      }, {passive: true});
-      document.documentElement.addEventListener('mouseleave', function(){ inside = false; });
-      document.documentElement.addEventListener('mouseenter', function(){ inside = true; });
-    }
-    // Finger: the head turns towards wherever you touch or drag, then settles back after a moment
-    function onTouch(e){
-      var t = e.touches && e.touches[0]; if (!t) return;
-      pointer.x = t.clientX; pointer.y = t.clientY; touching = true; touchEnd = 0;
-    }
-    function onTouchEnd(){ touching = false; touchEnd = performance.now(); }
-    window.addEventListener('touchstart', onTouch, {passive: true});
-    window.addEventListener('touchmove', onTouch, {passive: true});
-    window.addEventListener('touchend', onTouchEnd, {passive: true});
-    window.addEventListener('touchcancel', onTouchEnd, {passive: true});
-
-    var cur = 0, curIdx = -2, wasCenter = true, last = performance.now(), raf = 0, onScreen = true;
-
-    function tick(now){
-      raf = requestAnimationFrame(tick);
-      var dt = Math.min(0.05, (now - last) / 1000); last = now;
-      var wantCenter = false, target = 0;
-
-      var fingerLive = touching || (touchEnd > 0 && now - touchEnd < 2500);
-      if ((!touchOnly && moved) || fingerLive) {
-        if (!inside && !fingerLive) { wantCenter = true; }
-        else {
-          var r = canvas.getBoundingClientRect();
-          var dx = pointer.x - (r.left + r.width * 0.48);
-          var dy = pointer.y - (r.top + r.height * 0.33);
-          var dead = Math.max(70, 0.1 * Math.min(window.innerWidth, window.innerHeight));
-          if (Math.sqrt(dx * dx + dy * dy) < dead) wantCenter = true;
-          else target = Math.atan2(dy, dx) * 180 / Math.PI;
-        }
-      } else {
-        // nobody is pointing (phone with no touch, or before the first mouse move): look around slowly
-        var ph = ((now / 1000) % 9) / 9;
-        if (ph < 0.2) wantCenter = true; else target = ((ph - 0.2) / 0.8) * 360 - 180;
-      }
-
-      if (wantCenter) {
-        if (curIdx !== -1) { curIdx = -1; draw(center); }
-        wasCenter = true;
-        return;
-      }
-      if (wasCenter) { cur = target; wasCenter = false; }
-      var d = ((target - cur + 540) % 360) - 180;
-      cur += d * (1 - Math.pow(1 - 0.26, dt * 60));
-      var norm = ((cur % 360) + 360) % 360;
-      var idx = Math.round((((norm - 270) + 360) % 360) / STEP) % N;
-      if (idx !== curIdx) { curIdx = idx; draw(frames[idx]); }
-    }
-
-    function run(){ if (!raf && onScreen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-    function stop(){ if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function(es){ onScreen = es[0].isIntersecting; onScreen ? run() : stop(); }).observe(section);
-    }
-    document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : run(); });
-    run();
-  }
-})();
-</script>
-<script>
-(function(){
-  var box = document.getElementById('certbox');
-  if (!box || typeof box.showModal !== 'function') return;   // old browsers just open the image in a new tab
-  var img = document.getElementById('certimg');
-  [].forEach.call(document.querySelectorAll('.cert-shot'), function(a){
-    a.addEventListener('click', function(e){
-      e.preventDefault();
-      img.src = a.getAttribute('href');
-      img.alt = a.querySelector('img').alt;
-      box.showModal();
-    });
-  });
-  box.addEventListener('click', function(e){ if (e.target === box) box.close(); });
-})();
-</script>
 </body>
 </html>
