@@ -21,12 +21,18 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,"Noto Sa
 .w{max-width:760px;margin:0 auto}
 h1,h2,.serif{font-family:"Cormorant Garamond","Noto Sans Tamil",serif}
 .ta{font-family:"Noto Sans Tamil",Inter,sans-serif;color:var(--mute)}
-header.hero{padding:64px 0 36px;text-align:center}
+header.hero{padding:28px 0 36px;text-align:center}
 .tag{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:6px 16px;border-radius:99px;background:rgba(231,200,130,.06)}
-h1{font-size:clamp(34px,8vw,60px);line-height:1.05;margin:22px 0 12px;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(28px,6.4vw,46px);line-height:1.05;margin:22px 0 12px;font-weight:700;text-wrap:balance}
 h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold),#fff3cf,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner{background:#fff;border-radius:20px;padding:6px;margin:0 auto 26px;box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 1px var(--line);overflow:hidden}
+.banner img{display:block;width:100%;height:auto;border-radius:15px}
+.guide{display:inline-flex;align-items:center;gap:14px;text-align:left;margin:26px auto 0;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 24px 8px 8px}
+.guide img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 22px rgba(231,200,130,.4)}
+.guide small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.guide b{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold);line-height:1.2}
 .lead{color:var(--mute);margin:14px auto 26px;max-width:54ch}
-.names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px auto 34px;max-width:560px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px auto 34px;max-width:560px}
 .nm{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 10px;backdrop-filter:blur(8px);position:relative;overflow:hidden}
 .nm small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .nm b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(22px,5.6vw,32px);line-height:1.15;margin:4px 0 2px;background:linear-gradient(100deg,var(--gold) 20%,#fff6dc 50%,var(--gold) 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite}
@@ -71,9 +77,11 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
 <div class="bg"></div><div class="orb o1"></div><div class="orb o2"></div>
 <div class="w">
 <header class="hero in">
-  <div><span class="tag">BBA final-year research</span></div>
-  <h1>Social media marketing and how <em>college students</em> buy</h1>
+  <div class="banner"><img src="assets/survey/banner.jpg" alt="A Study on the Impact of Social Media Marketing on Consumer Buying Behaviour Among College Students, by Mr. Dinesh and Ms. Aarthi" width="1800" height="603"></div>
+  <div><span class="tag">BBA Final Year Project &ndash; Questionnaire</span></div>
+  <h1>A Study on the Impact of <em>Social Media Marketing</em> on Consumer Buying Behaviour Among College Students</h1>
   <p class="ta" style="margin:0">சமூக ஊடக விளம்பரங்களும் கல்லூரி மாணவர்களின் வாங்கும் முறையும்</p>
+  <div class="guide"><img src="assets/survey/guide.jpg" alt="Dr. P. Prabhakaran" width="400" height="400"><div><small>Under the Guidance of</small><b>Dr. P. Prabhakaran</b></div></div>
   <div class="names">
     <div class="nm"><small>Researcher</small><b>Mr. Dinesh</b><span>BBA</span></div>
     <div class="nm"><small>Researcher</small><b>Ms. Aarthi</b><span>BBA</span></div>
