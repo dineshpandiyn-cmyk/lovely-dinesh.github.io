@@ -40,13 +40,16 @@ h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold),#fff3cf,va
 @keyframes shimmer{to{background-position:-200% 0}}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:0 0 30px;padding:0;list-style:none;font-size:14px;color:var(--mute)}
 .facts li{border:0;padding:0}.facts b{color:var(--gold);font-variant-numeric:tabular-nums}
-.cta{position:relative;overflow:hidden;display:inline-block;color:var(--ink);font-weight:700;letter-spacing:.02em;padding:17px 38px;border-radius:99px;text-decoration:none;background:linear-gradient(135deg,#f3dc9f,var(--gold) 45%,var(--gold2));box-shadow:0 10px 40px rgba(231,200,130,.35),inset 0 1px 0 rgba(255,255,255,.6);animation:glow 2.6s ease-in-out infinite;transition:transform .2s}
+.cta{position:relative;overflow:hidden;display:inline-block;padding:2px;border-radius:99px;text-decoration:none;box-shadow:0 10px 44px rgba(231,200,130,.3);animation:glow 2.6s ease-in-out infinite;transition:transform .2s}
+.cta::before{content:"";position:absolute;inset:-80%;background:conic-gradient(from 0deg,#f3dc9f,#7b5cff,#e7c882,#ffffff,#f3dc9f);animation:spin 2.8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.ci{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(135deg,#1b1632,#0d1022);color:#f6e2ad;font-weight:700;letter-spacing:.02em;padding:16px 30px;border-radius:99px}
+.ci i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f3dc9f,var(--gold2));color:var(--ink);animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
 .cta:hover{transform:translateY(-2px) scale(1.03)}.cta:active{transform:scale(.96)}
-.cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
-@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
-@keyframes glow{50%{box-shadow:0 10px 60px rgba(231,200,130,.65),inset 0 1px 0 rgba(255,255,255,.6)}}
+@keyframes glow{50%{box-shadow:0 10px 64px rgba(150,120,255,.55)}}
 .cta[aria-disabled="true"]{opacity:.55;cursor:not-allowed;animation:none}
-.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.7);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+.rip{position:absolute;z-index:3;border-radius:50%;background:rgba(243,220,159,.55);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
 @keyframes rip{to{transform:scale(4);opacity:0}}
 .cta:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 section{padding:34px 0;border-top:1px solid var(--line)}
@@ -83,6 +86,19 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
 #thanks{align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;overflow:auto}
 #thanks h2{font-size:clamp(34px,9vw,58px);margin:0;animation:pop .9s cubic-bezier(.2,1.4,.3,1)}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.gift{position:relative;width:150px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.gift[hidden]{display:none}
+.gbox{width:130px;height:96px;margin-top:-4px;border-radius:0 0 10px 10px;background:linear-gradient(135deg,#7b5cff,#4a35c9);position:relative;box-shadow:0 18px 40px rgba(123,92,255,.45)}
+.gbox::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:linear-gradient(180deg,#f3dc9f,var(--gold2))}
+.lid{position:relative;z-index:2;width:150px;height:34px;border-radius:8px;background:linear-gradient(135deg,#8d72ff,#5a43d8);transform-origin:left bottom;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .6s .3s}
+.lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:linear-gradient(180deg,#f3dc9f,var(--gold2))}
+.bow{position:absolute;left:50%;top:-22px;width:46px;height:26px;margin-left:-23px;border-radius:50% 50% 8px 8px;border:7px solid #f3dc9f;border-bottom:0;box-sizing:border-box}
+.gift.shake{animation:shake .5s infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}}
+.gift.open .lid{transform:translate(-30px,-90px) rotate(-38deg);opacity:0}
+.gift.open .gbox{animation:glowbox .8s forwards}
+@keyframes glowbox{to{box-shadow:0 0 90px 30px rgba(243,220,159,.7)}}
+.revealed{animation:up .8s both}
 #tv{width:min(92vw,720px);max-height:52vh;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px var(--line);background:#000}
 #tv[hidden]{display:none}
 .heart{font-size:64px;animation:beat 1.1s infinite}
@@ -106,7 +122,7 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
   <div>
     <p class="lead">Your honest answers help us complete our final-year project. It takes about 2 minutes.</p>
     <ul class="facts"><li><b>31</b> questions</li><li><b>~2</b> minutes</li><li><b>400</b> students</li><li>English + தமிழ்</li></ul>
-    <a id="go" class="cta" href="#" target="_blank" rel="noopener">Start the survey · தொடங்குங்கள்</a>
+    <a id="go" class="cta" href="#" target="_blank" rel="noopener"><span class="ci">Start the survey · தொடங்குங்கள் <i>➜</i></span></a>
     <p class="sub" style="margin:16px auto 0;max-width:46ch;font-size:14px;color:var(--mute)">After all <b style="color:var(--gold)">31 questions</b>, click <b style="color:var(--gold)">Submit</b> at the end of the form.<br><span class="ta">31 கேள்விகளும் முடிந்த பிறகு, Form-ன் கடைசியில் <b>Submit</b> கிளிக் பண்ணுங்க.</span></p>
   </div>
 </header>
@@ -144,15 +160,17 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
 <div class="ov" id="formov" hidden>
   <div class="ovb"><span>Survey · கணக்கெடுப்பு <a href="https://forms.gle/wuS839AFB4StJPhS8" target="_blank" rel="noopener" style="color:var(--gold);margin-left:8px;font-size:12px">Not loading? Open here</a></span><span><button id="close" aria-label="Close">✕</button></span></div>
   <iframe id="fr" title="Survey form" allow="" referrerpolicy="no-referrer"></iframe>
-  <div class="ovf" id="ovf" hidden><span>Answered all 31 questions and clicked <b>Submit</b>?<br><span class="ta">31 கேள்வியும் முடிச்சு Submit கிளிக் பண்ணீங்களா?</span></span><button id="done" class="g">Submitted ✓ · Watch video</button></div>
+  <div class="ovf" id="ovf" hidden><span>Click <b>Submit</b> only after finishing all 31 questions.<br><span class="ta">31 கேள்விகளையும் முடித்த பிறகு மட்டுமே Submit கிளிக் செய்யவும்.</span></span><button id="done" class="g">Done ✓ · Watch video</button></div>
 </div>
 <div class="ov" id="thanks" hidden>
-  <div class="heart">💙</div>
-  <h2 class="serif" style="color:var(--gold)">Thank you!</h2>
-  <p class="ta" style="font-size:20px;margin:0">பங்கேற்றதற்கு நன்றி</p>
+  <canvas id="gfx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60"></canvas>
+  <div id="gift" class="gift"><div class="lid"><i class="bow"></i></div><div class="gbox"></div><p class="ta" style="margin:26px 0 0">உங்களுக்காக ஒரு சின்ன பரிசு… 🎁</p></div>
+  <div class="heart" hidden>💙</div>
+  <h2 class="serif" style="color:var(--gold)" hidden>Thank you!</h2>
+  <p class="ta rv2" style="font-size:20px;margin:0" hidden>பங்கேற்றதற்கு நன்றி</p>
   <video id="tv" playsinline controls hidden></video>
-  <p style="color:var(--mute);font-size:14px;margin:0">Your response has been recorded.</p>
-  <a class="cta" href="#" id="back" style="padding:12px 28px">Back to home</a>
+  <p class="thx" style="color:var(--mute);font-size:14px;margin:0" hidden>Thank you for taking part.</p>
+  <a class="cta thx" href="#" id="back"><span class="ci" style="padding:12px 28px">Back to home</span></a>
 </div>
 <footer>Final-year BBA project · Thank you for your time · நன்றி</footer>
 </div>
@@ -198,10 +216,35 @@ let loads=0,finished=false;
 let showT;const SHOW_AFTER=90000;   /* the Submitted bar appears 90 seconds after the form opens */
 function openForm(){finished=false;loads=0;fr.src=FORM_EMBED;ov.hidden=false;document.body.style.overflow='hidden';
   const bar=document.getElementById('ovf');bar.hidden=true;clearTimeout(showT);showT=setTimeout(()=>{bar.hidden=false},SHOW_AFTER)}
-function finish(){if(finished)return;finished=true;clearTimeout(showT);ov.hidden=true;fr.src='about:blank';th.hidden=false;
-  chime();setTimeout(chime,700);try{navigator.vibrate&&navigator.vibrate([80,50,80,50,200])}catch(_){}
-  tv.hidden=false;tv.src=THANKS_VIDEO;tv.onerror=()=>{tv.hidden=true};
-  const p=tv.play();if(p&&p.catch)p.catch(()=>{});}
+/* ---- gift box + flying ribbons ---- */
+const gf=document.getElementById('gfx'),gx=gf.getContext('2d');let gp=[],graf=0;
+function gsize(){gf.width=innerWidth;gf.height=innerHeight}
+function burst(){const cols=['#ff4fa3','#f3dc9f','#7b5cff','#4cc9f0','#ffffff','#ff9f43'];
+  for(let i=0;i<150;i++){const ang=Math.random()*Math.PI*2,sp=4+Math.random()*12;
+   gp.push({k:i%3?'c':'r',x:innerWidth/2,y:innerHeight*.45,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-7,s:5+Math.random()*7,c:cols[Math.random()*cols.length|0],t:Math.random()*6,life:1,len:i%3?0:40+Math.random()*60})}
+  if(!graf)gloop()}
+function gloop(){gx.clearRect(0,0,gf.width,gf.height);gp=gp.filter(p=>p.life>0&&p.y<gf.height+120);
+  for(const p of gp){p.vy+=.22;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.t+=.18;p.life-=.0032;gx.globalAlpha=Math.min(1,p.life*2);
+   if(p.k==='c'){gx.save();gx.translate(p.x,p.y);gx.rotate(p.t);gx.fillStyle=p.c;gx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);gx.restore()}
+   else{gx.strokeStyle=p.c;gx.lineWidth=4;gx.lineCap='round';gx.beginPath();for(let j=0;j<=8;j++){const q=j/8;gx.lineTo(p.x-p.vx*q*5+Math.sin(p.t+q*5)*9,p.y-p.vy*q*5+q*p.len)}gx.stroke()}}
+  gx.globalAlpha=1;graf=gp.length?requestAnimationFrame(gloop):0}
+function finish(){if(finished)return;finished=true;clearTimeout(showT);ov.hidden=true;fr.src='about:blank';
+  gsize();th.hidden=false;
+  const gift=document.getElementById('gift');gift.hidden=false;gift.classList.remove('open');gift.classList.add('shake');
+  th.querySelectorAll('.heart,h2,.rv2,#tv,#back,.thx').forEach(x=>x.hidden=true);
+  for(let i=0;i<8;i++)setTimeout(()=>tone(180+i*40,0,.12,'square',.07),i*140);      // rumble
+  try{navigator.vibrate&&navigator.vibrate([60,40,60,40,60,40,60,40,150])}catch(_){}
+  tv.src=THANKS_VIDEO;tv.preload='auto';
+  setTimeout(()=>{gift.classList.remove('shake');gift.classList.add('open');
+    tone(300,0,.25,'sawtooth',.2,1400);chime();setTimeout(chime,350);[523.3,659.3,784,1046.5,1318.5].forEach((f,i)=>tone(f,.2+i*.07,.6,'triangle',.18));
+    burst();setTimeout(burst,500);setTimeout(burst,1000);
+    try{navigator.vibrate&&navigator.vibrate([200,60,120])}catch(_){}
+  },1500);
+  setTimeout(()=>{gift.hidden=true;
+    th.querySelectorAll('.heart,h2,.rv2,#back,.thx').forEach(x=>{x.hidden=false;x.classList.add('revealed')});
+    tv.hidden=false;tv.classList.add('revealed');tv.onerror=()=>{tv.hidden=true};
+    const p=tv.play();if(p&&p.catch)p.catch(()=>{});
+  },2900);}
 document.getElementById('done').onclick=finish;
 document.getElementById('close').onclick=()=>{clearTimeout(showT);ov.hidden=true;fr.src='about:blank';document.body.style.overflow=''};
 document.getElementById('back').onclick=e=>{e.preventDefault();th.hidden=true;tv.pause();document.body.style.overflow='';scrollTo(0,0)};
