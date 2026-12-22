@@ -76,6 +76,7 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
 .ovb button{font:inherit;cursor:pointer;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 14px}
 .ovb button.g{background:linear-gradient(135deg,#f3dc9f,var(--gold2));color:var(--ink);border:0;font-weight:600}
 .ovf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);font-size:13px;line-height:1.3;background:#0d1124}
+.ovf[hidden]{display:none}.ovf:not([hidden]){animation:up .6s cubic-bezier(.2,.8,.2,1)}
 .ovf button{font:inherit;cursor:pointer;border-radius:99px;padding:10px 16px;background:linear-gradient(135deg,#f3dc9f,var(--gold2));color:var(--ink);border:0;font-weight:600}
 #fr{flex:1;width:100%;border:0;background:#fff}
 #thanks{align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;overflow:auto}
@@ -129,7 +130,7 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
 <div class="ov" id="formov" hidden>
   <div class="ovb"><span>Survey · கணக்கெடுப்பு <a href="https://forms.gle/wuS839AFB4StJPhS8" target="_blank" rel="noopener" style="color:var(--gold);margin-left:8px;font-size:12px">Not loading? Open here</a></span><span><button id="close" aria-label="Close">✕</button></span></div>
   <iframe id="fr" title="Survey form" allow="" referrerpolicy="no-referrer"></iframe>
-  <div class="ovf"><span>Finished and submitted?<br><span class="ta">Submit பண்ணி முடிச்சீங்களா?</span></span><button id="done" class="g">Submitted ✓ · Watch video</button></div>
+  <div class="ovf" id="ovf" hidden><span>Finished and submitted?<br><span class="ta">Submit பண்ணி முடிச்சீங்களா?</span></span><button id="done" class="g">Submitted ✓ · Watch video</button></div>
 </div>
 <div class="ov" id="thanks" hidden>
   <div class="heart">💙</div>
@@ -180,14 +181,15 @@ const FORM_PAGES=3;                       /* number of sections in the Google Fo
 const THANKS_VIDEO="assets/survey/thanks.mp4";   /* add this file to enable the video */
 const fr=document.getElementById('fr'),ov=document.getElementById('formov'),th=document.getElementById('thanks'),tv=document.getElementById('tv');
 let loads=0,finished=false;
+let showT;const SHOW_AFTER=35000;   /* the Submitted bar appears 35 seconds after the form opens */
 function openForm(){finished=false;loads=0;fr.src=FORM_EMBED;ov.hidden=false;document.body.style.overflow='hidden';
-  }
-function finish(){if(finished)return;finished=true;ov.hidden=true;fr.src='about:blank';th.hidden=false;
+  const bar=document.getElementById('ovf');bar.hidden=true;clearTimeout(showT);showT=setTimeout(()=>{bar.hidden=false},SHOW_AFTER)}
+function finish(){if(finished)return;finished=true;clearTimeout(showT);ov.hidden=true;fr.src='about:blank';th.hidden=false;
   chime();setTimeout(chime,700);
   tv.hidden=false;tv.src=THANKS_VIDEO;tv.onerror=()=>{tv.hidden=true};
   const p=tv.play();if(p&&p.catch)p.catch(()=>{});}
 document.getElementById('done').onclick=finish;
-document.getElementById('close').onclick=()=>{ov.hidden=true;fr.src='about:blank';document.body.style.overflow=''};
+document.getElementById('close').onclick=()=>{clearTimeout(showT);ov.hidden=true;fr.src='about:blank';document.body.style.overflow=''};
 document.getElementById('back').onclick=e=>{e.preventDefault();th.hidden=true;tv.pause();document.body.style.overflow='';scrollTo(0,0)};
 go.addEventListener('click',e=>{
   if(go.getAttribute('aria-disabled')==='true')return;
