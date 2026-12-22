@@ -70,6 +70,19 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
 .in>*{opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
 .in>*:nth-child(1){animation-delay:.05s}.in>*:nth-child(2){animation-delay:.2s}.in>*:nth-child(3){animation-delay:.32s}.in>*:nth-child(4){animation-delay:.44s}.in>*:nth-child(5){animation-delay:.58s}.in>*:nth-child(6){animation-delay:.72s}
 @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.ov{position:fixed;inset:0;z-index:50;background:#070912;display:flex;flex-direction:column}
+.ov[hidden]{display:none}
+.ovb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));padding-top:max(10px,env(safe-area-inset-top,0px));border-bottom:1px solid var(--line);font-size:14px}
+.ovb button{font:inherit;cursor:pointer;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 14px}
+.ovb button.g{background:linear-gradient(135deg,#f3dc9f,var(--gold2));color:var(--ink);border:0;font-weight:600}
+#fr{flex:1;width:100%;border:0;background:#fff}
+#thanks{align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;overflow:auto}
+#thanks h2{font-size:clamp(34px,9vw,58px);margin:0;animation:pop .9s cubic-bezier(.2,1.4,.3,1)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+#tv{width:min(92vw,420px);max-height:56vh;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px var(--line);background:#000}
+#tv[hidden]{display:none}
+.heart{font-size:64px;animation:beat 1.1s infinite}
+@keyframes beat{30%{transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in>*{opacity:1}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -111,6 +124,18 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
   <div class="note">Answers are used only for this academic study and shown as combined results. We do not ask for your name, phone number or email.<br><span class="ta">உங்கள் பதில்கள் இந்த படிப்பிற்கு மட்டுமே பயன்படுத்தப்படும். பெயர், போன் எண், மின்னஞ்சல் கேட்கப்படாது.</span></div>
 </section>
 
+<div class="ov" id="formov" hidden>
+  <div class="ovb"><span>Survey · கணக்கெடுப்பு <a href="https://forms.gle/wuS839AFB4StJPhS8" target="_blank" rel="noopener" style="color:var(--gold);margin-left:8px;font-size:12px">Not loading? Open here</a></span><span><button id="done" class="g" hidden>I have submitted ✓</button> <button id="close" aria-label="Close">✕</button></span></div>
+  <iframe id="fr" title="Survey form" allow="" referrerpolicy="no-referrer"></iframe>
+</div>
+<div class="ov" id="thanks" hidden>
+  <div class="heart">💙</div>
+  <h2 class="serif" style="color:var(--gold)">Thank you!</h2>
+  <p class="ta" style="font-size:20px;margin:0">பங்கேற்றதற்கு நன்றி</p>
+  <video id="tv" playsinline controls hidden></video>
+  <p style="color:var(--mute);font-size:14px;margin:0">Your response has been recorded.</p>
+  <a class="cta" href="#" id="back" style="padding:12px 28px">Back to home</a>
+</div>
 <footer>Final-year BBA project · Thank you for your time · நன்றி</footer>
 </div>
 
@@ -146,12 +171,28 @@ document.querySelector('.scale').innerHTML=[["1","Strongly disagree"],["2","Disa
 /* ---------- button: sound + ripple, then the form opens ---------- */
 const go=document.getElementById('go');
 if(FORM_URL)go.href=FORM_URL;else{go.setAttribute('aria-disabled','true');go.textContent="Form link coming soon";go.addEventListener('click',e=>e.preventDefault())}
+/* ---- form opens inside the page; submitting it triggers the thank-you screen + video ---- */
+const FORM_EMBED="https://docs.google.com/forms/d/e/1FAIpQLSfEQ70SxYG4fZRR7cyuTsulzu4bx9ffIDEAnW8rVN5WU4h1tg/viewform?embedded=true";
+const FORM_PAGES=3;                       /* number of sections in the Google Form */
+const THANKS_VIDEO="assets/survey/thanks.mp4";   /* add this file to enable the video */
+const fr=document.getElementById('fr'),ov=document.getElementById('formov'),th=document.getElementById('thanks'),tv=document.getElementById('tv');
+let loads=0,finished=false;
+function openForm(){finished=false;loads=0;fr.src=FORM_EMBED;ov.hidden=false;document.body.style.overflow='hidden';
+  setTimeout(()=>{document.getElementById('done').hidden=false},8000)}
+fr.addEventListener('load',()=>{loads++;if(loads===FORM_PAGES+1)finish()});
+function finish(){if(finished)return;finished=true;ov.hidden=true;fr.src='about:blank';th.hidden=false;
+  chime();setTimeout(chime,700);
+  tv.hidden=false;tv.src=THANKS_VIDEO;tv.onerror=()=>{tv.hidden=true};
+  const p=tv.play();if(p&&p.catch)p.catch(()=>{});}
+document.getElementById('done').onclick=finish;
+document.getElementById('close').onclick=()=>{ov.hidden=true;fr.src='about:blank';document.body.style.overflow=''};
+document.getElementById('back').onclick=e=>{e.preventDefault();th.hidden=true;tv.pause();document.body.style.overflow='';scrollTo(0,0)};
 go.addEventListener('click',e=>{
   if(go.getAttribute('aria-disabled')==='true')return;
-  chime();
+  e.preventDefault();chime();
   const r=go.getBoundingClientRect(),z=Math.max(r.width,r.height),s=document.createElement('span');
   s.className='rip';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;
-  go.appendChild(s);setTimeout(()=>s.remove(),700);
+  go.appendChild(s);setTimeout(()=>{s.remove();openForm()},450);
 });
 
 /* ---------- reveal on scroll ---------- */
