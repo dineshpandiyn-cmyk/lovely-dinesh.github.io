@@ -6,7 +6,7 @@
 <title>Student survey</title>
 <meta name="description" content="Final-year BBA research survey on social media marketing and college students' buying behaviour, by Mr. Dinesh and Ms. Aarthi. English and Tamil.">
 <meta name="theme-color" content="#0a0d18">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,600..800,100;1,9..144,500..700,100&family=Inter:wght@400;500;600&family=Mukta+Malar:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600&display=swap">
 <style>
 /* Premium night-ink page: deep navy ground, champagne-gold accent, serif display. */
 :root{--bg:#0a0d18;--bg2:#10162b;--card:rgba(255,255,255,.045);--fg:#f3efe6;--mute:#a9adc2;--line:rgba(231,200,130,.18);--gold:#e7c882;--gold2:#c79a46;--ink:#1a1405}
@@ -19,23 +19,23 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,"Noto Sa
 .o2{width:280px;height:280px;background:#5b49c9;bottom:10%;left:-90px;animation-delay:-6s}
 @keyframes float{50%{transform:translate(-30px,40px) scale(1.12)}}
 .w{max-width:760px;margin:0 auto}
-h1,h2,.serif{font-family:"Cormorant Garamond","Noto Sans Tamil",serif}
-.ta{font-family:"Noto Sans Tamil",Inter,sans-serif;color:var(--mute)}
+h1,h2,.serif{font-family:Fraunces,"Mukta Malar","Noto Sans Tamil",serif}
+.ta{font-family:"Mukta Malar","Noto Sans Tamil",Inter,sans-serif;color:var(--mute)}
 header.hero{padding:28px 0 36px;text-align:center}
 .tag{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:6px 16px;border-radius:99px;background:rgba(231,200,130,.06)}
-h1{font-size:clamp(28px,6.4vw,46px);line-height:1.05;margin:22px 0 12px;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(28px,6.2vw,44px);line-height:1.1;margin:22px 0 12px;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 96;letter-spacing:-.01em;text-wrap:balance}
 h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold),#fff3cf,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .banner{background:#fff;border-radius:20px;padding:6px;margin:0 auto 26px;box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 1px var(--line);overflow:hidden}
 .banner img{display:block;width:100%;height:auto;border-radius:15px}
 .guide{display:inline-flex;align-items:center;gap:14px;text-align:left;margin:26px auto 0;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 24px 8px 8px}
 .guide img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 22px rgba(231,200,130,.4)}
 .guide small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-.guide b{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold);line-height:1.2}
+.guide b{font-family:Fraunces,"Mukta Malar",serif;font-size:22px;color:var(--gold);line-height:1.2}
 .lead{color:var(--mute);margin:14px auto 26px;max-width:54ch}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px auto 34px;max-width:560px}
 .nm{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 10px;backdrop-filter:blur(8px);position:relative;overflow:hidden}
 .nm small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.nm b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(22px,5.6vw,32px);line-height:1.15;margin:4px 0 2px;background:linear-gradient(100deg,var(--gold) 20%,#fff6dc 50%,var(--gold) 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite}
+.nm b{display:block;font-family:Fraunces,"Mukta Malar",serif;font-size:clamp(22px,5.6vw,32px);line-height:1.15;margin:4px 0 2px;background:linear-gradient(100deg,var(--gold) 20%,#fff6dc 50%,var(--gold) 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite}
 .nm span{font-size:12px;color:var(--gold);letter-spacing:.14em}
 @keyframes shimmer{to{background-position:-200% 0}}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:0 0 30px;padding:0;list-style:none;font-size:14px;color:var(--mute)}
@@ -59,6 +59,7 @@ summary::-webkit-details-marker{display:none}
 summary .n{color:var(--gold);font-weight:500;font-size:13px;white-space:nowrap}
 ol{margin:0;padding:0 18px 14px 42px}
 li{padding:9px 0;border-top:1px solid var(--line)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;color:var(--fg);padding:12px 0}.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink);background:linear-gradient(135deg,#f3dc9f,var(--gold2))}
 li .ta{display:block;font-size:14px}
 .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 0;font-size:12px;text-align:center}
 .scale div{border:1px solid var(--line);border-radius:10px;padding:9px 4px;background:var(--card)}
@@ -121,6 +122,18 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
   <p class="ta">என்ன கேட்கப்படும்</p>
   <div id="qs"></div>
   <div class="scale" aria-label="Rating scale"></div>
+</section>
+
+<section class="rv" id="tamil">
+  <h2 class="ta" style="color:var(--gold);font-weight:700">இந்த ஆய்வு பற்றி தமிழில்</h2>
+  <p class="ta" style="color:var(--fg)">இது எங்கள் BBA இறுதி ஆண்டு ஆய்வுத் திட்டம். <b>சமூக ஊடக விளம்பரங்கள் (Instagram, YouTube, WhatsApp போன்றவை) கல்லூரி மாணவர்கள் பொருட்களை வாங்கும் முடிவை எப்படி பாதிக்கிறது</b> என்பதை அறிய இந்த கணக்கெடுப்பை நடத்துகிறோம்.</p>
+  <ol class="steps ta">
+    <li><span><b>Start the survey</b> பட்டனை தட்டுங்கள். கேள்விகள் இந்த பக்கத்துக்குள்ளேயே திறக்கும்.</span></li>
+    <li><span>மொத்தம் <b>31 கேள்விகள்</b>. ஒவ்வொன்றிற்கும் உங்களுக்கு பொருத்தமான ஒரு பதிலை தேர்ந்தெடுங்கள். சரி, தவறு என்று எதுவும் இல்லை.</span></li>
+    <li><span>எல்லா கேள்விகளும் முடிந்த பிறகு Form-ன் கடைசியில் உள்ள <b>Submit</b> பட்டனை தட்டுங்கள்.</span></li>
+    <li><span>பிறகு வரும் <b>Submitted ✓</b> பட்டனை தட்டினால் எங்கள் சிறிய நன்றி வீடியோவை பார்க்கலாம்.</span></li>
+  </ol>
+  <p class="ta">உங்கள் நேர்மையான பதில்கள் எங்கள் ஆய்வுக்கு மிகவும் உதவும். மிக்க நன்றி 💙</p>
 </section>
 
 <section class="rv">
@@ -186,7 +199,7 @@ let showT;const SHOW_AFTER=90000;   /* the Submitted bar appears 90 seconds afte
 function openForm(){finished=false;loads=0;fr.src=FORM_EMBED;ov.hidden=false;document.body.style.overflow='hidden';
   const bar=document.getElementById('ovf');bar.hidden=true;clearTimeout(showT);showT=setTimeout(()=>{bar.hidden=false},SHOW_AFTER)}
 function finish(){if(finished)return;finished=true;clearTimeout(showT);ov.hidden=true;fr.src='about:blank';th.hidden=false;
-  chime();setTimeout(chime,700);
+  chime();setTimeout(chime,700);try{navigator.vibrate&&navigator.vibrate([80,50,80,50,200])}catch(_){}
   tv.hidden=false;tv.src=THANKS_VIDEO;tv.onerror=()=>{tv.hidden=true};
   const p=tv.play();if(p&&p.catch)p.catch(()=>{});}
 document.getElementById('done').onclick=finish;
@@ -194,7 +207,7 @@ document.getElementById('close').onclick=()=>{clearTimeout(showT);ov.hidden=true
 document.getElementById('back').onclick=e=>{e.preventDefault();th.hidden=true;tv.pause();document.body.style.overflow='';scrollTo(0,0)};
 go.addEventListener('click',e=>{
   if(go.getAttribute('aria-disabled')==='true')return;
-  e.preventDefault();chime();
+  e.preventDefault();chime();try{navigator.vibrate&&navigator.vibrate([45,40,45,40,110])}catch(_){}
   const r=go.getBoundingClientRect(),z=Math.max(r.width,r.height),s=document.createElement('span');
   s.className='rip';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;
   go.appendChild(s);setTimeout(()=>{s.remove();openForm()},450);
