@@ -25,6 +25,20 @@ header.hero{padding:28px 0 36px;text-align:center}
 .tag{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:6px 16px;border-radius:99px;background:rgba(231,200,130,.06)}
 h1{font-size:clamp(28px,6.2vw,44px);line-height:1.1;margin:22px 0 12px;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 96;letter-spacing:-.01em;text-wrap:balance}
 h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold),#fff3cf,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.counter{position:relative;max-width:340px;margin:0 auto 34px;padding:20px 22px 22px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(231,200,130,.10),rgba(123,92,255,.10));box-shadow:0 18px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(10px);text-align:center;overflow:hidden}
+.counter::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(135deg,rgba(243,220,159,.7),transparent 40%,rgba(150,120,255,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.clive{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.28em;color:#7cf0b6;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#35e08a;box-shadow:0 0 0 0 rgba(53,224,138,.7);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(53,224,138,0)}100%{box-shadow:0 0 0 0 rgba(53,224,138,0)}}
+.cn{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.cn b{font-family:Fraunces,"Mukta Malar",serif;font-size:68px;line-height:1;font-weight:700;background:linear-gradient(100deg,#f3dc9f 15%,#fff6dc 50%,#e7c882 85%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite}
+.cn b.bump{animation:bump .7s cubic-bezier(.2,1.6,.3,1),shimmer 4s linear infinite}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+.cn span{color:var(--mute);font-size:18px}
+.clabel{font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--fg)}
+.clabel2{font-size:14px;margin-top:2px}
+.cbar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);margin:16px 4px 0;overflow:hidden}
+.cbar i{display:block;height:100%;min-width:8px;border-radius:99px;background:linear-gradient(90deg,#f3dc9f,#8a6bff);box-shadow:0 0 14px rgba(150,120,255,.7);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .cta-row{--bh:84px;--gw:clamp(120px,26vw,190px);--gh:calc(var(--gw)*730/450);display:flex;justify-content:center;align-items:flex-start;max-width:100%}
 .cta-row .cta{position:relative;z-index:2;margin-top:calc(var(--gh)*.38 - var(--bh)/2);flex:0 1 auto;min-width:0}
 .girl{position:relative;z-index:1;flex:none;width:var(--gw);height:var(--gh);margin-left:-16px;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
@@ -145,6 +159,13 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
   <div>
     <p class="lead">Your honest answers help us complete our final-year project. It takes about 2 minutes.</p>
     <ul class="facts"><li><b>31</b> questions</li><li><b>~2</b> minutes</li><li><b>400</b> students</li><li>English + தமிழ்</li></ul>
+    <div class="counter" id="counter" aria-live="polite">
+      <div class="clive"><span class="dot"></span>LIVE</div>
+      <div class="cn"><b id="cnum">14</b><span>/ 400</span></div>
+      <div class="clabel">Students attended</div>
+      <div class="ta clabel2">இதுவரை பங்கேற்ற மாணவர்கள்</div>
+      <div class="cbar"><i id="cbar" style="width:3.5%"></i></div>
+    </div>
     <div class="cta-row">
     <a id="go" class="cta" href="#" target="_blank" rel="noopener"><span class="ci"><span class="tx"><b>Start the survey</b><em>தொடங்குங்கள்</em></span><i>➜</i></span></a>
     <div class="girl" id="girl" aria-hidden="true"><video id="girlv" autoplay muted loop playsinline disablepictureinpicture preload="auto" tabindex="-1"><source src="assets/survey/girl.webm" type="video/webm"></video><canvas id="girlc" width="300" height="486" hidden></canvas></div>
@@ -301,11 +322,35 @@ document.getElementById('close').onclick=()=>{clearTimeout(showT);ov.hidden=true
 document.getElementById('back').onclick=e=>{e.preventDefault();th.hidden=true;tv.pause();document.body.style.overflow='';scrollTo(0,0)};
 go.addEventListener('click',e=>{
   if(go.getAttribute('aria-disabled')==='true')return;
-  e.preventDefault();chime();try{navigator.vibrate&&navigator.vibrate([45,40,45,40,110])}catch(_){}
+  e.preventDefault();countStart();chime();try{navigator.vibrate&&navigator.vibrate([45,40,45,40,110])}catch(_){}
   const r=go.getBoundingClientRect(),z=Math.max(r.width,r.height),s=document.createElement('span');
   s.className='rip';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;
   go.appendChild(s);setTimeout(()=>{s.remove();openForm()},450);
 });
+
+/* ---------- live attendance counter ---------- */
+const BASE=14, TARGET=400, CAPI='https://abacus.jasoncameron.dev', CNS='lovelydinesh-bba-survey', CKEY='starts';
+const cnum=document.getElementById('cnum'),cbar=document.getElementById('cbar');let shown=0;
+function paint(n,bump){
+  const from=shown;shown=n;const t0=performance.now(),dur=bump?500:1100;
+  (function step(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);cnum.textContent=Math.round(from+(n-from)*e);if(p<1)requestAnimationFrame(step)})(t0);
+  cbar.style.width=Math.max(2,Math.min(100,n/TARGET*100))+'%';
+  if(bump){cnum.classList.remove('bump');void cnum.offsetWidth;cnum.classList.add('bump')}
+}
+async function capi(path){const r=await fetch(CAPI+path);if(r.status===404)return{value:0};if(!r.ok)throw new Error(r.status);return r.json()}
+function cached(){try{return +localStorage.getItem('bbaCount')||0}catch(_){return 0}}
+function keep(n){try{localStorage.setItem('bbaCount',n)}catch(_){}}
+(async function(){
+  paint(Math.max(BASE,cached()),false);
+  try{const j=await capi('/get/'+CNS+'/'+CKEY);const n=BASE+(j.value||0);keep(n);paint(n,false)}catch(_){}
+})();
+async function countStart(){            // one count per phone/browser
+  let done=false;try{done=!!localStorage.getItem('bbaCounted')}catch(_){}
+  if(done)return;
+  try{localStorage.setItem('bbaCounted','1')}catch(_){}
+  try{const j=await capi('/hit/'+CNS+'/'+CKEY);const n=BASE+(j.value||1);keep(n);paint(n,true)}
+  catch(_){try{localStorage.removeItem('bbaCounted')}catch(__){}}
+}
 
 /* ---------- character beside the Start button ---------- */
 (function(){
