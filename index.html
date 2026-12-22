@@ -25,18 +25,19 @@ header.hero{padding:28px 0 36px;text-align:center}
 .tag{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:6px 16px;border-radius:99px;background:rgba(231,200,130,.06)}
 h1{font-size:clamp(28px,6.2vw,44px);line-height:1.1;margin:22px 0 12px;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 96;letter-spacing:-.01em;text-wrap:balance}
 h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold),#fff3cf,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.cta-row{--gw:clamp(112px,26vw,170px);--gh:calc(var(--gw)*730/450);display:flex;justify-content:center;align-items:flex-start;max-width:100%}
-.cta-row .cta{position:relative;z-index:2;margin-top:calc(var(--gh)*.38 - 27px);flex:0 1 auto;min-width:0}
+.cta-row{--bh:84px;--gw:clamp(120px,26vw,190px);--gh:calc(var(--gw)*730/450);display:flex;justify-content:center;align-items:flex-start;max-width:100%}
+.cta-row .cta{position:relative;z-index:2;margin-top:calc(var(--gh)*.38 - var(--bh)/2);flex:0 1 auto;min-width:0}
 .girl{position:relative;z-index:1;flex:none;width:var(--gw);height:var(--gh);margin-left:-16px;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
 .girl video,.girl canvas{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .girl[hidden]{display:none}
-@media (max-width:480px){.cta-row{--gw:104px}.cta-row .ci{padding:13px 14px;font-size:13px;gap:8px}.cta-row .ci i{width:26px;height:26px}.girl{margin-left:-10px}}
+@media (max-width:480px){.cta-row{--gw:122px;--bh:74px}.cta-row .ci{padding:14px 14px 14px 20px;gap:10px}.ci .tx b{font-size:18px}.ci .tx em{font-size:14px}.cta-row .ci i{width:32px;height:32px}.girl{margin-left:-14px}}
+@media (max-width:480px){.guide{gap:14px;padding-right:14px}.guide img{width:96px;height:96px}.guide b{font-size:22px;white-space:nowrap}}
 .banner{background:#fff;border-radius:20px;padding:6px;margin:0 auto 26px;box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 1px var(--line);overflow:hidden}
 .banner img{display:block;width:100%;height:auto;border-radius:15px}
-.guide{display:inline-flex;align-items:center;gap:14px;text-align:left;margin:26px auto 0;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 24px 8px 8px}
-.guide img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 22px rgba(231,200,130,.4)}
-.guide small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-.guide b{font-family:Fraunces,"Mukta Malar",serif;font-size:22px;color:var(--gold);line-height:1.2}
+.guide{display:flex;align-items:center;justify-content:center;gap:18px;text-align:left;margin:30px auto 8px;max-width:420px;border:1px solid var(--line);background:var(--card);border-radius:28px;padding:12px 26px 12px 12px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.guide img{flex:none;width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 22px rgba(231,200,130,.4)}
+.guide small{display:block;font-size:12px;margin-bottom:2px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.guide b{font-family:Fraunces,"Mukta Malar",serif;font-size:26px;color:var(--gold);line-height:1.2}
 .lead{color:var(--mute);margin:14px auto 26px;max-width:54ch}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px auto 34px;max-width:560px}
 .nm{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 10px;backdrop-filter:blur(8px);position:relative;overflow:hidden}
@@ -49,9 +50,10 @@ h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold),#fff3cf,va
 .cta{position:relative;overflow:hidden;display:inline-block;padding:2px;border-radius:99px;text-decoration:none;box-shadow:0 10px 44px rgba(231,200,130,.3);animation:glow 2.6s ease-in-out infinite;transition:transform .2s}
 .cta::before{content:"";position:absolute;inset:-80%;background:conic-gradient(from 0deg,#f3dc9f,#7b5cff,#e7c882,#ffffff,#f3dc9f);animation:spin 2.8s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
-.ci{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(135deg,#1b1632,#0d1022);color:#f6e2ad;font-weight:700;letter-spacing:.02em;padding:16px 30px;border-radius:99px}
-.ci i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f3dc9f,var(--gold2));color:var(--ink);animation:nudge 1.4s ease-in-out infinite}
+.ci{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(135deg,#1b1632,#0d1022);color:#f6e2ad;font-weight:700;letter-spacing:.02em;padding:18px 24px 18px 30px;border-radius:99px}
+.ci i{font-style:normal;display:inline-grid;place-items:center;flex:none;width:38px;height:38px;font-size:18px;border-radius:50%;background:linear-gradient(135deg,#f3dc9f,var(--gold2));color:var(--ink);animation:nudge 1.4s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(6px)}}
+.ci .tx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;text-align:left}.ci .tx b{font-size:21px;font-weight:700}.ci .tx em{font-style:normal;font-family:"Mukta Malar","Noto Sans Tamil",sans-serif;font-size:15px;font-weight:600;opacity:.85}
 .cta:hover{transform:translateY(-2px) scale(1.03)}.cta:active{transform:scale(.96)}
 @keyframes glow{50%{box-shadow:0 10px 64px rgba(150,120,255,.55)}}
 .cta[aria-disabled="true"]{opacity:.55;cursor:not-allowed;animation:none}
@@ -87,7 +89,10 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
 .ovb button.g{background:linear-gradient(135deg,#f3dc9f,var(--gold2));color:var(--ink);border:0;font-weight:600}
 .ovf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);font-size:13px;line-height:1.3;background:#0d1124}
 .ovf[hidden]{display:none}.ovf:not([hidden]){animation:up .6s cubic-bezier(.2,.8,.2,1)}
-.ovf button{font:inherit;cursor:pointer;border-radius:99px;padding:10px 16px;background:linear-gradient(135deg,#f3dc9f,var(--gold2));color:var(--ink);border:0;font-weight:600}
+.ovf{flex-wrap:wrap}.ovf>span{flex:1 1 200px}
+.ovf button{position:relative;overflow:hidden;font:inherit;font-size:16px;cursor:pointer;border-radius:99px;padding:15px 26px;background:linear-gradient(135deg,#f3dc9f,var(--gold2));color:var(--ink);border:0;font-weight:700;flex:1 1 220px;animation:barpulse 1.8s ease-in-out infinite}
+.ovf button::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:shine 2.6s infinite}
+@keyframes barpulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(243,220,159,.6)}50%{transform:scale(1.04);box-shadow:0 0 0 12px rgba(243,220,159,0)}}
 #fr{flex:1;width:100%;border:0;background:#fff}
 #thanks{align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;overflow:auto}
 #thanks h2{font-size:clamp(34px,9vw,58px);margin:0;animation:pop .9s cubic-bezier(.2,1.4,.3,1)}
@@ -129,7 +134,7 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
     <p class="lead">Your honest answers help us complete our final-year project. It takes about 2 minutes.</p>
     <ul class="facts"><li><b>31</b> questions</li><li><b>~2</b> minutes</li><li><b>400</b> students</li><li>English + தமிழ்</li></ul>
     <div class="cta-row">
-    <a id="go" class="cta" href="#" target="_blank" rel="noopener"><span class="ci">Start the survey · தொடங்குங்கள் <i>➜</i></span></a>
+    <a id="go" class="cta" href="#" target="_blank" rel="noopener"><span class="ci"><span class="tx"><b>Start the survey</b><em>தொடங்குங்கள்</em></span><i>➜</i></span></a>
     <div class="girl" id="girl" aria-hidden="true"><video id="girlv" autoplay muted loop playsinline disablepictureinpicture preload="auto" tabindex="-1"><source src="assets/survey/girl.webm" type="video/webm"></video><canvas id="girlc" width="300" height="486" hidden></canvas></div>
   </div>
     <p class="sub" style="margin:16px auto 0;max-width:46ch;font-size:14px;color:var(--mute)">After all <b style="color:var(--gold)">31 questions</b>, click <b style="color:var(--gold)">Submit</b> at the end of the form.<br><span class="ta">31 கேள்விகளும் முடிந்த பிறகு, Form-ன் கடைசியில் <b>Submit</b> கிளிக் பண்ணுங்க.</span></p>
@@ -167,7 +172,7 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
 </section>
 
 <div class="ov" id="formov" hidden>
-  <div class="ovb"><span>Survey · கணக்கெடுப்பு <a href="https://forms.gle/wuS839AFB4StJPhS8" target="_blank" rel="noopener" style="color:var(--gold);margin-left:8px;font-size:12px">Not loading? Open here</a></span><span><button id="close" aria-label="Close">✕</button></span></div>
+  <div class="ovb"><span>Survey · கணக்கெடுப்பு <a href="https://forms.gle/SxgNa3Rf9D2dpvT87" target="_blank" rel="noopener" style="color:var(--gold);margin-left:8px;font-size:12px">Not loading? Open here</a></span><span><button id="close" aria-label="Close">✕</button></span></div>
   <iframe id="fr" title="Survey form" allow="" referrerpolicy="no-referrer"></iframe>
   <div class="ovf" id="ovf" hidden><span>Click <b>Submit</b> only after finishing all 31 questions.<br><span class="ta">31 கேள்விகளையும் முடித்த பிறகு மட்டுமே Submit கிளிக் செய்யவும்.</span></span><button id="done" class="g">Done ✓ · Watch video</button></div>
 </div>
@@ -187,7 +192,7 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
 <script>
 document.documentElement.classList.add('js');
 /* Google Form link */
-const FORM_URL="https://forms.gle/wuS839AFB4StJPhS8";
+const FORM_URL="https://forms.gle/SxgNa3Rf9D2dpvT87";
 
 /* ---------- sound (WebAudio) ---------- */
 let AC;
