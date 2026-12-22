@@ -25,6 +25,12 @@ header.hero{padding:28px 0 36px;text-align:center}
 .tag{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:6px 16px;border-radius:99px;background:rgba(231,200,130,.06)}
 h1{font-size:clamp(28px,6.2vw,44px);line-height:1.1;margin:22px 0 12px;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 96;letter-spacing:-.01em;text-wrap:balance}
 h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold),#fff3cf,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta-row{--gw:clamp(112px,26vw,170px);--gh:calc(var(--gw)*730/450);display:flex;justify-content:center;align-items:flex-start;max-width:100%}
+.cta-row .cta{position:relative;z-index:2;margin-top:calc(var(--gh)*.38 - 27px);flex:0 1 auto;min-width:0}
+.girl{position:relative;z-index:1;flex:none;width:var(--gw);height:var(--gh);margin-left:-16px;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
+.girl video,.girl canvas{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.girl[hidden]{display:none}
+@media (max-width:480px){.cta-row{--gw:104px}.cta-row .ci{padding:13px 14px;font-size:13px;gap:8px}.cta-row .ci i{width:26px;height:26px}.girl{margin-left:-10px}}
 .banner{background:#fff;border-radius:20px;padding:6px;margin:0 auto 26px;box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 1px var(--line);overflow:hidden}
 .banner img{display:block;width:100%;height:auto;border-radius:15px}
 .guide{display:inline-flex;align-items:center;gap:14px;text-align:left;margin:26px auto 0;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 24px 8px 8px}
@@ -122,7 +128,10 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
   <div>
     <p class="lead">Your honest answers help us complete our final-year project. It takes about 2 minutes.</p>
     <ul class="facts"><li><b>31</b> questions</li><li><b>~2</b> minutes</li><li><b>400</b> students</li><li>English + தமிழ்</li></ul>
+    <div class="cta-row">
     <a id="go" class="cta" href="#" target="_blank" rel="noopener"><span class="ci">Start the survey · தொடங்குங்கள் <i>➜</i></span></a>
+    <div class="girl" id="girl" aria-hidden="true"><video id="girlv" autoplay muted loop playsinline disablepictureinpicture preload="auto" tabindex="-1"><source src="assets/survey/girl.webm" type="video/webm"></video><canvas id="girlc" width="300" height="486" hidden></canvas></div>
+  </div>
     <p class="sub" style="margin:16px auto 0;max-width:46ch;font-size:14px;color:var(--mute)">After all <b style="color:var(--gold)">31 questions</b>, click <b style="color:var(--gold)">Submit</b> at the end of the form.<br><span class="ta">31 கேள்விகளும் முடிந்த பிறகு, Form-ன் கடைசியில் <b>Submit</b> கிளிக் பண்ணுங்க.</span></p>
   </div>
 </header>
@@ -278,6 +287,39 @@ go.addEventListener('click',e=>{
   s.className='rip';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;
   go.appendChild(s);setTimeout(()=>{s.remove();openForm()},450);
 });
+
+/* ---------- character beside the Start button ---------- */
+(function(){
+  const box=document.getElementById('girl'),v=document.getElementById('girlv'),cv=document.getElementById('girlc');
+  if(!box||!v)return;
+  const ua=navigator.userAgent,apple=/iP(hone|ad|od)/.test(ua)||(/Safari/.test(ua)&&!/Chrome|Chromium|Android|Edg|OPR|Firefox/.test(ua));
+  const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hide(){box.hidden=true}
+  if(!apple){                      // Chrome, Edge, Firefox, Android: WebM with alpha channel
+    v.addEventListener('error',hide,true);
+    v.querySelector('source').addEventListener('error',hide);
+    if(still)v.addEventListener('loadeddata',()=>v.pause());
+    const io2=new IntersectionObserver(es=>es.forEach(x=>{if(still)return;x.isIntersecting?v.play().catch(()=>{}):v.pause()}));io2.observe(box);
+    return;
+  }
+  // Safari and iPhone: play the green-screen clip and remove the green live on a canvas
+  v.hidden=true;cv.hidden=false;
+  const vid=document.createElement('video');vid.src='assets/survey/girl-green.mp4';vid.muted=true;vid.loop=true;vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='auto';
+  vid.addEventListener('error',hide);
+  const g=cv.getContext('2d',{willReadFrequently:true});let on=true;
+  function frame(){
+    if(vid.readyState>=2){
+      g.drawImage(vid,0,0,cv.width,cv.height);
+      const im=g.getImageData(0,0,cv.width,cv.height),d=im.data;
+      for(let i=0;i<d.length;i+=4){const r=d[i],gr=d[i+1],b=d[i+2],m=r>b?r:b,k=gr-m;
+        if(k>60){d[i+3]=0}else if(k>14){d[i+3]=255*(60-k)/46;d[i+1]=m+6}else if(k>0){d[i+1]=m+Math.min(k,4)}}
+      g.putImageData(im,0,0);
+    }
+    if(on&&!still){vid.requestVideoFrameCallback?vid.requestVideoFrameCallback(frame):requestAnimationFrame(frame)}
+  }
+  vid.addEventListener('loadeddata',()=>{frame();if(!still)vid.play().catch(()=>{})});
+  new IntersectionObserver(es=>es.forEach(x=>{on=x.isIntersecting;if(on&&!still){vid.play().catch(()=>{});frame()}else vid.pause()})).observe(box);
+})();
 
 /* ---------- reveal on scroll ---------- */
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12}):null;
