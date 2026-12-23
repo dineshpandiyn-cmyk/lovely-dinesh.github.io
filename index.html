@@ -176,10 +176,10 @@ header.hero .wa{margin-top:18px}
     <ul class="facts"><li><b>31</b> questions</li><li><b>~2</b> minutes</li><li><b>400</b> students</li><li>English + தமிழ்</li></ul>
     <div class="counter" id="counter" aria-live="polite">
       <div class="clive"><span class="dot"></span>LIVE</div>
-      <div class="cn"><b id="cnum">14</b><span>/ 400</span></div>
+      <div class="cn"><b id="cnum">47</b><span>/ 400</span></div>
       <div class="clabel">Students attended</div>
       <div class="ta clabel2">இதுவரை பங்கேற்ற மாணவர்கள்</div>
-      <div class="cbar"><i id="cbar" style="width:3.5%"></i></div>
+      <div class="cbar"><i id="cbar" style="width:11.8%"></i></div>
     </div>
     <div class="cta-row">
     <a id="go" class="cta" href="#" target="_blank" rel="noopener"><span class="ci"><span class="tx"><b>Start the survey</b><em>தொடங்குங்கள்</em></span><i>➜</i></span></a>
@@ -359,7 +359,7 @@ document.getElementById('close').onclick=()=>{clearTimeout(showT);ov.hidden=true
 document.getElementById('back').onclick=e=>{e.preventDefault();th.hidden=true;tv.pause();document.body.style.overflow='';scrollTo(0,0)};
 go.addEventListener('click',e=>{
   if(go.getAttribute('aria-disabled')==='true')return;
-  e.preventDefault();countStart();chime();try{navigator.vibrate&&navigator.vibrate([45,40,45,40,110])}catch(_){}
+  e.preventDefault();if(e.isTrusted)countStart();chime();try{navigator.vibrate&&navigator.vibrate([45,40,45,40,110])}catch(_){}
   const r=go.getBoundingClientRect(),z=Math.max(r.width,r.height),s=document.createElement('span');
   s.className='rip';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;
   go.appendChild(s);setTimeout(()=>{s.remove();openForm()},450);
@@ -373,7 +373,7 @@ try{const q=qrcode(0,'M');q.addData(SITE);q.make();document.getElementById('qr')
 document.getElementById('copyLink').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(SITE);b.textContent='✓ Copied'}catch(_){const t=document.createElement('textarea');t.value=SITE;document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent='✓ Copied'}catch(__){b.textContent=SITE}t.remove()}setTimeout(()=>b.textContent='🔗 Copy link',2200)};
 
 /* ---------- live attendance counter ---------- */
-const BASE=14, TARGET=400, CAPI='https://abacus.jasoncameron.dev', CNS='lovelydinesh-bba-survey', CKEY='starts';
+const BASE=47, TARGET=400, CAPI='https://abacus.jasoncameron.dev', CNS='lovelydinesh-bba-survey', CKEY='starts-v2';
 const cnum=document.getElementById('cnum'),cbar=document.getElementById('cbar');let shown=0;
 function paint(n,bump){
   const from=shown;shown=n;const t0=performance.now(),dur=bump?500:1100;
@@ -382,18 +382,18 @@ function paint(n,bump){
   if(bump){cnum.classList.remove('bump');void cnum.offsetWidth;cnum.classList.add('bump')}
 }
 async function capi(path){const r=await fetch(CAPI+path);if(r.status===404)return{value:0};if(!r.ok)throw new Error(r.status);return r.json()}
-function cached(){try{return +localStorage.getItem('bbaCount')||0}catch(_){return 0}}
-function keep(n){try{localStorage.setItem('bbaCount',n)}catch(_){}}
+function cached(){try{return +localStorage.getItem('bbaCount2')||0}catch(_){return 0}}
+function keep(n){try{localStorage.setItem('bbaCount2',n)}catch(_){}}
 (async function(){
   paint(Math.max(BASE,cached()),false);
   try{const j=await capi('/get/'+CNS+'/'+CKEY);const n=BASE+(j.value||0);keep(n);paint(n,false)}catch(_){}
 })();
 async function countStart(){            // one count per phone/browser
-  let done=false;try{done=!!localStorage.getItem('bbaCounted')}catch(_){}
+  let done=false;try{done=!!localStorage.getItem('bbaCounted2')}catch(_){}
   if(done)return;
-  try{localStorage.setItem('bbaCounted','1')}catch(_){}
+  try{localStorage.setItem('bbaCounted2','1')}catch(_){}
   try{const j=await capi('/hit/'+CNS+'/'+CKEY);const n=BASE+(j.value||1);keep(n);paint(n,true)}
-  catch(_){try{localStorage.removeItem('bbaCounted')}catch(__){}}
+  catch(_){try{localStorage.removeItem('bbaCounted2')}catch(__){}}
 }
 
 /* ---------- character beside the Start button ---------- */
