@@ -138,6 +138,11 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
 .revealed{animation:up .8s both}
 #tv{width:min(92vw,720px);max-height:52vh;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px var(--line);background:#000}
 #tv[hidden]{display:none}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:14px 30px;border-radius:99px;font-weight:700;font-size:17px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#f3dc9f,var(--gold2));box-shadow:0 10px 30px rgba(231,200,130,.3);margin:6px 0}
+.backbtn small{font-size:13px;font-weight:700;color:var(--ink);opacity:.8}
+.backbtn[hidden]{display:none}
+#tv{aspect-ratio:16/9;object-fit:contain}
+.oring{width:132px;height:132px}
 .heart{font-size:64px;animation:beat 1.1s infinite}
 @keyframes beat{30%{transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in>*{opacity:1}.js .rv{opacity:1;transform:none}}
@@ -218,7 +223,7 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
   <p class="ta rv2" style="font-size:20px;margin:0" hidden>பங்கேற்றதற்கு நன்றி</p>
   <video id="tv" playsinline controls hidden></video>
   <p class="thx" style="color:var(--mute);font-size:14px;margin:0" hidden>Thank you for taking part.</p>
-  <a class="cta thx" href="#" id="back"><span class="ci" style="padding:12px 28px">Back to home</span></a>
+  <a class="thx backbtn" href="#" id="back"><span>🏠</span> Back to home <small class="ta">· முகப்புக்கு</small></a>
   <div class="owner thx" hidden><span class="oring"><img src="assets/survey/owner.jpg" alt="Lovely Dinesh" width="360" height="360"></span><small>Website owner · இணையதள உரிமையாளர்</small><b>Lovely Dinesh</b><span class="line"></span></div>
 </div>
 <footer>Final-year BBA project · Thank you for your time · நன்றி</footer>
@@ -285,7 +290,7 @@ const FORM_PAGES=3;                       /* number of sections in the Google Fo
 const THANKS_VIDEO="assets/survey/thanks.mp4";   /* add this file to enable the video */
 const fr=document.getElementById('fr'),ov=document.getElementById('formov'),th=document.getElementById('thanks'),tv=document.getElementById('tv');
 let loads=0,finished=false;
-let showT;const SHOW_AFTER=90000;   /* the Submitted bar appears 90 seconds after the form opens */
+let showT;const SHOW_AFTER=120000;   /* the Submitted bar appears 2 minutes after the form opens */
 function openForm(){finished=false;loads=0;fr.src=FORM_EMBED;ov.hidden=false;document.body.style.overflow='hidden';
   const bar=document.getElementById('ovf');bar.hidden=true;clearTimeout(showT);showT=setTimeout(()=>{bar.hidden=false},SHOW_AFTER)}
 /* ---- gift box + flying ribbons ---- */
