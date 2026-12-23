@@ -240,6 +240,11 @@ function tone(f,t,d,type,v){try{const C=window.AudioContext||window.webkitAudioC
  const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=type||'sine';o.frequency.value=f;
  g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.2,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+d);
  o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
+/* unlock audio on the very first touch (phones keep WebAudio suspended / muted until then) */
+function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
+  try{const C=window.AudioContext||window.webkitAudioContext;AC=AC||new C();const go=()=>{try{const b=AC.createBuffer(1,1,22050),n=AC.createBufferSource();n.buffer=b;n.connect(AC.destination);n.start(0)}catch(_){}};
+   if(AC.state==='suspended'){AC.resume().then(go,()=>{})}else go()}catch(_){}}
+['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 const chime=()=>[523.3,659.3,784,1046.5].forEach((f,i)=>{tone(f,i*.08,.5,'triangle',.22);tone(f*2,i*.08,.3,'sine',.06)});
 const tick=()=>tone(900,0,.07,'triangle',.12);
 
