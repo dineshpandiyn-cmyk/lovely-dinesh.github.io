@@ -290,7 +290,7 @@ const FORM_PAGES=3;                       /* number of sections in the Google Fo
 const THANKS_VIDEO="assets/survey/thanks.mp4";   /* add this file to enable the video */
 const fr=document.getElementById('fr'),ov=document.getElementById('formov'),th=document.getElementById('thanks'),tv=document.getElementById('tv');
 let loads=0,finished=false;
-let showT;const SHOW_AFTER=120000;   /* the Submitted bar appears 2 minutes after the form opens */
+let showT;const SHOW_AFTER=100000;   /* the Done bar appears 1 min 40 s after the form opens */
 function openForm(){finished=false;loads=0;fr.src=FORM_EMBED;ov.hidden=false;document.body.style.overflow='hidden';
   const bar=document.getElementById('ovf');bar.hidden=true;clearTimeout(showT);showT=setTimeout(()=>{bar.hidden=false},SHOW_AFTER)}
 /* ---- gift box + flying ribbons ---- */
