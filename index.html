@@ -138,6 +138,16 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
 .revealed{animation:up .8s both}
 #tv{width:min(92vw,720px);max-height:52vh;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px var(--line);background:#000}
 #tv[hidden]{display:none}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 22px;border-radius:99px;background:#1fa855;color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 28px rgba(31,168,85,.35);margin:6px 0;text-align:center}
+.wa em{font-style:normal;font-weight:600;font-size:13px;color:#e8fff0}
+.wa[hidden]{display:none}
+header.hero .wa{margin-top:18px}
+.qrcard{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;padding:22px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(231,200,130,.08),rgba(123,92,255,.08))}
+.qrbox{background:#fff;padding:12px;border-radius:18px;line-height:0;box-shadow:0 12px 36px rgba(0,0,0,.4)}
+.qrbox svg{width:176px;height:176px;display:block}
+.qrside{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0;flex:1 1 180px}
+.qrside b{font-size:21px;line-height:1.2}
+.cp{font:inherit;font-size:14px;cursor:pointer;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg)}
 .backbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:14px 30px;border-radius:99px;font-weight:700;font-size:17px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#f3dc9f,var(--gold2));box-shadow:0 10px 30px rgba(231,200,130,.3);margin:6px 0}
 .backbtn small{font-size:13px;font-weight:700;color:var(--ink);opacity:.8}
 .backbtn[hidden]{display:none}
@@ -177,6 +187,7 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
   </div>
     <p class="sub" style="margin:16px auto 0;max-width:46ch;font-size:14px;color:var(--mute)">After all <b style="color:var(--gold)">31 questions</b>, click <b style="color:var(--gold)">Submit</b> at the end of the form.<br><span class="ta">31 கேள்விகளும் முடிந்த பிறகு, Form-ன் கடைசியில் <b>Submit</b> கிளிக் பண்ணுங்க.</span></p>
   </div>
+  <a class="wa" id="waTop" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-3.6-.9-3-1.3-4.9-4.4-5.1-4.6-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg><span>Share on WhatsApp <em class="ta">· நண்பர்களுக்கு அனுப்புங்கள்</em></span></a>
 </header>
 
 <section class="rv">
@@ -204,6 +215,20 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
   <p class="ta">உங்கள் நேர்மையான பதில்கள் எங்கள் ஆய்வுக்கு மிகவும் உதவும். மிக்க நன்றி 💙</p>
 </section>
 
+<section class="rv" id="share">
+  <h2>Scan &amp; share</h2>
+  <p class="ta" style="margin:-6px 0 18px">QR-ஐ scan பண்ணி நேரடியா survey-க்கு போங்க · friends-க்கும் அனுப்புங்க</p>
+  <div class="qrcard">
+    <div class="qrbox" id="qr" aria-label="QR code for this survey website"></div>
+    <div class="qrside">
+      <b class="serif">Scan to open the survey</b>
+      <span class="ta">Classroom-ல இந்த QR-ஐ காட்டுங்க</span>
+      <a class="wa" id="waBox" href="#" target="_blank" rel="noopener"><span>Share on WhatsApp</span></a>
+      <button class="cp" id="copyLink" type="button">🔗 Copy link</button>
+    </div>
+  </div>
+</section>
+
 <section class="rv">
   <h2>Your privacy</h2>
   <div class="note">Your answers are used only for academic research and shown as combined results.<br><span class="ta">உங்கள் பதில்கள் கல்வி ஆய்வுக்காக மட்டுமே பயன்படுத்தப்படும்.</span></div>
@@ -223,10 +248,12 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;text-align:center;bo
   <p class="ta rv2" style="font-size:20px;margin:0" hidden>பங்கேற்றதற்கு நன்றி</p>
   <video id="tv" playsinline controls hidden></video>
   <p class="thx" style="color:var(--mute);font-size:14px;margin:0" hidden>Thank you for taking part.</p>
+  <a class="thx wa" id="waThanks" href="#" target="_blank" rel="noopener" hidden><span>Share with friends <em class="ta">· நண்பர்களுக்கு</em></span></a>
   <a class="thx backbtn" href="#" id="back"><span>🏠</span> Back to home <small class="ta">· முகப்புக்கு</small></a>
   <div class="owner thx" hidden><span class="oring"><img src="assets/survey/owner.jpg" alt="Lovely Dinesh" width="360" height="360"></span><small>Website owner · இணையதள உரிமையாளர்</small><b>Lovely Dinesh</b><span class="line"></span></div>
 </div>
-<footer>Final-year BBA project · Thank you for your time · நன்றி</footer>
+<footer>Final-year BBA project · Thank you for your time · நன்றி<br><a href="results.html" style="color:var(--mute);font-size:13px">Survey results · முடிவுகள்</a></footer>
+<script src="assets/qrcode.js"></script>
 </div>
 
 <script>
@@ -337,6 +364,13 @@ go.addEventListener('click',e=>{
   s.className='rip';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;
   go.appendChild(s);setTimeout(()=>{s.remove();openForm()},450);
 });
+
+/* ---------- share + QR ---------- */
+const SITE='https://dineshpandiyn-cmyk.github.io/lovely-dinesh.github.io/';
+const SHARE_MSG='BBA final-year project survey-ku 2 minutes onnu help pannunga 🙏\nகல்லூரி மாணவர்களுக்கான சிறிய கணக்கெடுப்பு (31 questions)\n'+SITE;
+['waTop','waBox','waThanks'].forEach(id=>{const a=document.getElementById(id);if(a)a.href='https://wa.me/?text='+encodeURIComponent(SHARE_MSG)});
+try{const q=qrcode(0,'M');q.addData(SITE);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(_){document.getElementById('qr').style.display='none'}
+document.getElementById('copyLink').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(SITE);b.textContent='✓ Copied'}catch(_){const t=document.createElement('textarea');t.value=SITE;document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent='✓ Copied'}catch(__){b.textContent=SITE}t.remove()}setTimeout(()=>b.textContent='🔗 Copy link',2200)};
 
 /* ---------- live attendance counter ---------- */
 const BASE=14, TARGET=400, CAPI='https://abacus.jasoncameron.dev', CNS='lovelydinesh-bba-survey', CKEY='starts';
